@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apollo - Breathe Easier</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Anton+SC&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #8B9A7D;
+  --trust: #4A8FB5;
+  --gold: #C9A96E;
+  --warm: #D4A574;
+  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Anton SC', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-mono);
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 80px; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  opacity: 0; animation: fadeIn 0.8s ease 0.8s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+.nav-left { display: flex; align-items: center; gap: 8px; }
+.nav-pill {
+  height: 48px; padding: 0 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 14px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; transition: all 0.3s ease;
+}
+.nav-pill:hover { background: rgba(255,255,255,0.22); transform: scale(1.02); }
+.nav-logo-svg { width: 18px; height: 18px; }
+.nav-logo-text { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: #fff; }
+.nav-cta {
+  height: 48px; padding: 0 24px;
+  background: #fff; color: #000;
+  border-radius: 100px; font-size: 14px; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; transition: all 0.3s ease;
+  border: none; font-family: var(--font-mono);
+}
+.nav-cta:hover { background: #e2e2e6; transform: scale(1.03); }
+@media (max-width: 767px) {
+  .navbar { height: 64px; padding: 0 16px; }
+  .nav-pill { height: 36px; padding: 0 14px; }
+  .nav-logo-text { font-size: 13px; }
+  .nav-cta { height: 36px; padding: 0 14px; font-size: 13px; }
+}
+
+/* HERO */
+.hero {
+  position: relative; width: 100%;
+  height: 100vh; height: 100dvh;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.4); z-index: 1;
+}
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 24px 24px; opacity: 0.05;
+  pointer-events: none; z-index: 2;
+}
+.hero-watermark {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, calc(-50% + 50px));
+  font-family: var(--font-display);
+  font-size: clamp(120px, 30vw, 521px);
+  text-transform: uppercase; letter-spacing: -4px; line-height: 1;
+  white-space: nowrap; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle, rgba(142,127,148,0) 0%, #8E7F94 70%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; opacity: 0.10;
+}
+.hero-content {
+  position: relative; z-index: 3; flex: 1;
+  display: flex; flex-direction: column;
+  padding: 80px 24px 32px; justify-content: flex-end;
+}
+@media (min-width: 640px) { .hero-content { padding: 96px 24px 48px; } }
+@media (min-width: 768px) { .hero-content { padding: 96px 32px 48px; } }
+
+.hero-bottom {
+  display: flex; flex-direction: column; gap: 24px;
+}
+@media (min-width: 768px) {
+  .hero-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+}
+.hero-left { display: flex; flex-direction: column; gap: 16px; }
+.hero-h1 {
+  font-size: clamp(40px, 10vw, 100px);
+  font-weight: 300; line-height: 0.95; letter-spacing: -0.03em; color: #fff;
+}
+.hero-h1 span { color: var(--sage); }
+.hero-desc {
+  max-width: 320px; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.6);
+}
+@media (min-width: 640px) { .hero-desc { font-size: 15px; max-width: 380px; } }
+.hero-right { text-align: left; }
+@media (min-width: 768px) { .hero-right { text-align: right; } }
+.hero-right .hero-h1 { color: rgba(255,255,255,0.4); }
+.hero-right .hero-h1 span { color: var(--gold); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.hero-btn {
+  padding: 14px 28px; border-radius: 100px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.3s ease; border: none;
+  font-family: var(--font-mono); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.hero-btn-primary { background: var(--sage); color: #000; }
+.hero-btn-primary:hover { background: #a8b89a; transform: translateY(-2px); }
+.hero-btn-glass {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+  color: #fff; border: 1px solid rgba(255,255,255,0.2);
+}
+.hero-btn-glass:hover { background: rgba(255,255,255,0.2); }
+
+/* SECTIONS */
+.section {
+  position: relative; min-height: 100vh; min-height: 100dvh;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.section-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; z-index: 0;
+}
+.section-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 1;
+}
+.section-gradient-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 180px;
+  background: linear-gradient(to bottom, #010103, transparent); z-index: 2;
+}
+.section-content {
+  position: relative; z-index: 3; flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 24px 80px;
+}
+
+.cinematic-text {
+  max-width: 1000px; margin: 0 auto; text-align: center;
+  perspective: 400px; padding: 0 24px;
+}
+.cinematic-text p {
+  font-size: clamp(22px, 3.5vw, 42px); line-height: 1.35;
+  letter-spacing: -0.02em; color: #fff;
+  transform: rotateX(24deg); user-select: none;
+}
+
+.metrics-content {
+  max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 24px;
+}
+.metrics-subtitle {
+  font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 80px;
+}
+.metrics-grid {
+  display: grid; grid-template-columns: 1fr; gap: 64px;
+}
+@media (min-width: 768px) { .metrics-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+.metric-item { text-align: center; }
+.metric-value {
+  font-size: clamp(48px, 10vw, 96px); font-weight: 300;
+  letter-spacing: -0.04em; line-height: 1; color: #fff;
+}
+.metric-label {
+  font-size: 13px; color: rgba(255,255,255,0.4);
+  margin-top: 16px; letter-spacing: 0.05em;
+}
+
+.tech-content {
+  max-width: 1400px; margin: 0 auto; width: 100%;
+  padding: 0 32px; display: flex; flex-direction: column; height: 100%;
+}
+.tech-top { display: flex; flex-direction: column; gap: 24px; }
+@media (min-width: 768px) {
+  .tech-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+}
+.tech-heading {
+  font-size: clamp(36px, 8vw, 72px); font-weight: 300;
+  line-height: 0.95; letter-spacing: -0.03em; color: #fff;
+}
+.tech-heading span { color: var(--trust); }
+.tech-desc {
+  font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.5); max-width: 280px;
+}
+@media (min-width: 768px) { .tech-desc { text-align: right; padding-top: 8px; font-size: 15px; } }
+.tech-spacer { flex: 1; }
+.tech-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px;
+}
+@media (min-width: 768px) { .tech-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+.tech-item h4 { font-size: 14px; font-weight: 400; color: #fff; margin-bottom: 8px; }
+.tech-item p { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.4); }
+@media (min-width: 640px) { .tech-item h4 { font-size: 16px; } .tech-item p { font-size: 14px; } }
+
+.arch-section {
+  background: #000; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 24px;
+}
+.arch-content { max-width: 700px; text-align: center; }
+.arch-subtitle {
+  font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-bottom: 32px;
+}
+.arch-heading {
+  font-size: clamp(28px, 6vw, 56px); font-weight: 300;
+  line-height: 1.15; letter-spacing: -0.02em; color: #fff; margin-bottom: 40px;
+}
+.arch-desc {
+  font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.45);
+  max-width: 500px; margin: 0 auto 64px;
+}
+@media (min-width: 640px) { .arch-desc { font-size: 17px; } }
+.arch-cards { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.arch-card {
+  width: 100%; max-width: 480px; height: 72px;
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; transition: all 0.3s ease;
+}
+.arch-card:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.02); }
+.arch-card-left {
+  font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+.arch-card-right { font-size: 16px; font-weight: 300; color: #fff; }
+@media (min-width: 640px) { .arch-card-right { font-size: 18px; } }
+
+/* FIDES */
+.fides-section {
+  background: #000; padding: 120px 24px; position: relative;
+}
+.fides-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(74,143,181,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.fides-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.fides-header { text-align: center; margin-bottom: 64px; }
+.fides-label {
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--trust); margin-bottom: 16px;
+}
+.fides-title {
+  font-size: clamp(28px, 5vw, 56px); font-weight: 300;
+  line-height: 1.1; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px;
+}
+.fides-title span { color: var(--sage); }
+.fides-desc {
+  font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.5);
+  max-width: 500px; margin: 0 auto;
+}
+.fides-tabs {
+  display: flex; justify-content: center; gap: 8px;
+  margin-bottom: 48px; flex-wrap: wrap;
+}
+.fides-tab {
+  padding: 12px 24px; border-radius: 100px; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
+  background: transparent; color: rgba(255,255,255,0.6);
+  transition: all 0.3s; font-family: var(--font-mono);
+}
+.fides-tab:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); }
+.fides-tab.active { background: var(--trust); color: #000; border-color: var(--trust); }
+.fides-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 768px) { .fides-grid { grid-template-columns: repeat(3, 1fr); } }
+.fides-tier {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+  padding: 32px; transition: all 0.4s ease;
+}
+.fides-tier:hover {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05); transform: translateY(-4px);
+}
+.fides-tier-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 100px;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 20px;
+  background: rgba(139,154,125,0.15); color: var(--sage);
+}
+.fides-tier h4 { font-size: 20px; font-weight: 400; color: #fff; margin-bottom: 4px; }
+.fides-tier .principal { font-size: 14px; color: var(--trust); margin-bottom: 24px; opacity: 0.8; }
+.fides-metric {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.fides-metric:last-child { border-bottom: none; }
+.fides-metric-label { font-size: 12px; color: rgba(255,255,255,0.4); }
+.fides-metric-value { font-size: 13px; font-weight: 700; color: #fff; }
+.fides-metric-value.green { color: var(--sage); }
+.fides-metric-value.gold { color: var(--gold); }
+
+/* GABY */
+.gaby-section { padding: 120px 24px; position: relative; overflow: hidden; }
+.gaby-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(37,211,102,0.08) 0%, rgba(18,140,126,0.08) 100%);
+  z-index: 0;
+}
+.gaby-content { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+.gaby-header { text-align: center; margin-bottom: 64px; }
+.gaby-label {
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 16px;
+}
+.gaby-title {
+  font-size: clamp(28px, 5vw, 56px); font-weight: 300;
+  line-height: 1.1; color: #fff; margin-bottom: 16px;
+}
+.gaby-title span { color: var(--gold); }
+.gaby-panel {
+  background: linear-gradient(135deg, rgba(37,211,102,0.1) 0%, rgba(18,140,126,0.1) 100%);
+  border: 1px solid rgba(37,211,102,0.2); border-radius: 24px;
+  padding: 48px; position: relative; overflow: hidden;
+}
+.gaby-panel::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: rgba(37,211,102,0.05); border-radius: 50%;
+}
+.gaby-panel h3 { font-size: 24px; font-weight: 400; margin-bottom: 12px; position: relative; }
+.gaby-panel p {
+  color: rgba(255,255,255,0.6); margin-bottom: 32px;
+  max-width: 450px; position: relative; font-size: 14px; line-height: 1.6;
+}
+.gaby-buttons { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
+.gaby-btn {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 24px; background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px); border-radius: 100px; color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s;
+  text-decoration: none; font-family: var(--font-mono);
+}
+.gaby-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
+.gaby-social {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 40px; padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1); position: relative;
+}
+.gaby-avatars { display: flex; }
+.gaby-avatars img {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid #000; margin-left: -10px; object-fit: cover;
+}
+.gaby-avatars img:first-child { margin-left: 0; }
+.gaby-social-text { font-size: 13px; color: rgba(255,255,255,0.7); }
+.gaby-social-text strong { color: #fff; font-weight: 700; }
+
+/* CLAVIS */
+.clavis-section { padding: 120px 24px; position: relative; }
+.clavis-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 20%, rgba(74,143,181,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.clavis-content { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
+.clavis-header { text-align: center; margin-bottom: 48px; }
+.clavis-label {
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--trust); margin-bottom: 16px;
+}
+.clavis-title {
+  font-size: clamp(28px, 5vw, 48px); font-weight: 300;
+  line-height: 1.1; color: #fff; margin-bottom: 16px;
+}
+.clavis-panel {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px;
+}
+.clavis-input {
+  width: 100%; padding: 16px 20px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.03); color: #fff;
+  font-size: 14px; font-family: var(--font-mono);
+  margin-bottom: 16px; outline: none; transition: all 0.3s;
+}
+.clavis-input:focus { border-color: var(--trust); background: rgba(255,255,255,0.06); }
+.clavis-input::placeholder { color: rgba(255,255,255,0.3); }
+.clavis-select {
+  width: 100%; padding: 16px 20px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.03); color: #fff;
+  font-size: 14px; font-family: var(--font-mono);
+  margin-bottom: 24px; outline: none; cursor: pointer;
+}
+.clavis-select option { background: #1a1a2e; color: #fff; }
+.clavis-btn {
+  width: 100%; padding: 16px; border-radius: 100px; border: none;
+  background: var(--trust); color: #000; font-size: 14px; font-weight: 700;
+  cursor: pointer; transition: all 0.3s; font-family: var(--font-mono);
+}
+.clavis-btn:hover { background: #5aa3c9; transform: translateY(-2px); }
+.clavis-skip {
+  display: block; text-align: center; margin-top: 16px;
+  color: rgba(255,255,255,0.4); font-size: 13px;
+  cursor: pointer; transition: color 0.3s; text-decoration: none;
+}
+.clavis-skip:hover { color: rgba(255,255,255,0.7); }
+
+/* FOOTER */
+.footer {
+  background: #000; border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 80px 24px 40px;
+}
+.footer-content {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 48px;
+}
+@media (min-width: 768px) { .footer-content { flex-direction: row; } }
+.footer-left { flex: 1; }
+.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.footer-logo svg { width: 20px; height: 20px; opacity: 0.7; }
+.footer-logo span {
+  font-size: 15px; font-weight: 500;
+  color: rgba(255,255,255,0.7); letter-spacing: -0.02em;
+}
+.footer-desc {
+  font-size: 14px; line-height: 1.6;
+  color: rgba(255,255,255,0.4); max-width: 320px;
+}
+.footer-right { display: flex; flex-direction: column; justify-content: space-between; }
+.footer-links { display: flex; gap: 24px; margin-bottom: 32px; }
+.footer-links a {
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  font-size: 13px; transition: color 0.3s;
+}
+.footer-links a:hover { color: #fff; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ANIMA */
+.anima-container {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 12px; pointer-events: none;
+}
+.anima-bubble {
+  background: rgba(20,20,30,0.95); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 16px 20px; border-radius: 20px 20px 4px 20px;
+  max-width: 280px; font-size: 13px; line-height: 1.5;
+  color: rgba(255,255,255,0.9);
+  opacity: 0; transform: translateY(10px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto;
+}
+.anima-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+.anima-face {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--warm) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; cursor: pointer;
+  box-shadow: 0 8px 32px rgba(201,169,110,0.3);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: auto; animation: float 3s ease-in-out infinite;
+}
+.anima-face:hover { transform: scale(1.1); }
+.anima-face.angry {
+  background: linear-gradient(135deg, #C75B5B 0%, #A04040 100%);
+  box-shadow: 0 8px 32px rgba(199,91,91,0.3);
+}
+.anima-face.joy {
+  background: linear-gradient(135deg, var(--sage) 0%, #6B8E5A 100%);
+  box-shadow: 0 8px 32px rgba(139,154,125,0.3);
+}
+.anima-face.curious {
+  background: linear-gradient(135deg, var(--trust) 0%, #2C5F7C 100%);
+  box-shadow: 0 8px 32px rgba(74,143,181,0.3);
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.215, 0.610, 0.355, 1.000); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="nav-pill" onclick="scrollToSection('hero')">
+      <svg class="nav-logo-svg" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2" fill="none"/>
+        <path d="M16 8C16 8 10 12 10 16C10 20 16 24 16 24C16 24 22 20 22 16C22 12 16 8 16 8Z" fill="white"/>
+        <circle cx="16" cy="16" r="4" fill="#000"/>
+      </svg>
+      <span class="nav-logo-text">Apollo</span>
+    </div>
+  </div>
+  <button class="nav-cta" onclick="scrollToSection('gaby')">
+    <span>+</span> Share Apollo
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto"
+    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect fill='%23000' width='1' height='1'/%3E%3C/svg%3E">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_083515_290e5a10-0b95-41af-a5e2-32b6389baa4d.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-watermark">FIDES</div>
+  <div class="hero-content">
+    <div class="hero-bottom">
+      <div class="hero-left">
+        <h1 class="hero-h1">
+          <span id="scramble1">Breathe</span><br>
+          <span id="scramble2">Easier</span>
+        </h1>
+        <p class="hero-desc">
+          Apollo uses the QA-FSMF algorithm to restructure your mortgage into manageable flows.
+          <span style="color: var(--sage);">45% lighter monthly payments.</span> Same home. More breathing room.
+        </p>
+        <div class="hero-ctas">
+          <button class="hero-btn hero-btn-primary" onclick="scrollToSection('fides')">See your flow</button>
+          <button class="hero-btn hero-btn-glass" onclick="scrollToSection('gaby')">Bring it live</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <h1 class="hero-h1">
+          <span style="color: var(--gold);">One</span><br>
+          Mission
+        </h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS OVERVIEW -->
+<section class="section" id="agents">
+  <video class="section-video" autoplay muted loop playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_092455_089c54f8-3b03-4966-9df1-e9746063d0ef.mp4" type="video/mp4">
+  </video>
+  <div class="section-overlay"></div>
+  <div class="section-gradient-top"></div>
+  <div class="section-content">
+    <div class="cinematic-text">
+      <p>
+        A cooperative mortgage system built on the architecture of trust.
+        Apollo translates crushing debt into manageable flows.
+        Every payment becomes lighter, structured, and visible.
+        It continuously reconstructs your financial state as a dynamic relief map.
+        Economic noise is filtered into actionable breathing room.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section" id="metrics">
+  <video class="section-video" autoplay muted loop playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095810_ecea3dd2-fc5e-4e41-8696-4219290b6589.mp4" type="video/mp4">
+  </video>
+  <div class="section-overlay"></div>
+  <div class="section-content">
+    <div class="metrics-content">
+      <div class="metrics-subtitle reveal">Performance Metrics</div>
+      <div class="metrics-grid">
+        <div class="metric-item reveal">
+          <div class="metric-value" style="color: var(--sage);">45%</div>
+          <div class="metric-label">Monthly Relief</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value" style="color: var(--trust);">3</div>
+          <div class="metric-label">Global Markets</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value" style="color: var(--gold);">5</div>
+          <div class="metric-label">Apollo Agents</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section" id="tech">
+  <video class="section-video" autoplay muted loop playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095750_32a52ce0-2005-45c9-9093-41f03fde9530.mp4" type="video/mp4">
+  </video>
+  <div class="section-overlay"></div>
+  <div class="section-content" style="padding-top: 48px;">
+    <div class="tech-content">
+      <div class="tech-top">
+        <div>
+          <h2 class="tech-heading reveal">
+            Adaptive<br>
+            <span>Intelligence</span>
+          </h2>
+        </div>
+        <p class="tech-desc reveal">
+          The QA-FSMF algorithm learns your mortgage baseline within minutes. From there, every payment is mapped, predicted, and optimized in real time across South Africa, the USA, and the UK.
+        </p>
+      </div>
+      <div class="tech-spacer"></div>
+      <div class="tech-grid">
+        <div class="tech-item reveal">
+          <h4>Flow Mapping</h4>
+          <p>Real-time spatial reconstruction of your mortgage into manageable payment regions.</p>
+        </div>
+        <div class="tech-item reveal">
+          <h4>Risk Isolation</h4>
+          <p>Separates crushing debt from sustainable repayment patterns.</p>
+        </div>
+        <div class="tech-item reveal">
+          <h4>State Prediction</h4>
+          <p>Anticipates financial stress before it becomes default.</p>
+        </div>
+        <div class="tech-item reveal">
+          <h4>Loop Feedback</h4>
+          <p>Closed-loop adjustment based on cooperative pool correlation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="arch-section" id="architecture">
+  <div class="arch-content">
+    <div class="arch-subtitle reveal">Architecture</div>
+    <h2 class="arch-heading reveal">Five agents.<br>Zero friction.</h2>
+    <p class="arch-desc reveal">
+      Fides runs the simulation. Gaby spreads the word. Clavis guards the gate.
+      Anima brings the soul. Aether holds it all together.
+    </p>
+    <div class="arch-cards">
+      <div class="arch-card reveal" onclick="scrollToSection('fides')">
+        <span class="arch-card-left">Agent 1</span>
+        <span class="arch-card-right">Fides -- Simulate</span>
+      </div>
+      <div class="arch-card reveal" onclick="scrollToSection('gaby')">
+        <span class="arch-card-left">Agent 2</span>
+        <span class="arch-card-right">Gaby -- Spread</span>
+      </div>
+      <div class="arch-card reveal" onclick="scrollToSection('partnership')">
+        <span class="arch-card-left">Agent 3</span>
+        <span class="arch-card-right">Clavis -- Authenticate</span>
+      </div>
+      <div class="arch-card reveal" onclick="triggerAnima('welcome')">
+        <span class="arch-card-left">Agent 4</span>
+        <span class="arch-card-right">Anima -- Feel</span>
+      </div>
+      <div class="arch-card reveal" onclick="scrollToSection('hero')">
+        <span class="arch-card-left">Agent 5</span>
+        <span class="arch-card-right">Aether -- Host</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIDES -->
+<section class="fides-section" id="fides">
+  <div class="fides-content">
+    <div class="fides-header">
+      <div class="fides-label">Agent Fides -- Simulation</div>
+      <h2 class="fides-title">See your new flow.<br><span>Across three markets.</span></h2>
+      <p class="fides-desc">Select your market and tier. Agent Fides runs the QA-FSMF algorithm and shows you exactly what Apollo can do.</p>
+    </div>
+    <div class="fides-tabs">
+      <button class="fides-tab active" onclick="switchMarket('za')">South Africa</button>
+      <button class="fides-tab" onclick="switchMarket('us')">USA</button>
+      <button class="fides-tab" onclick="switchMarket('uk')">UK</button>
+    </div>
+    <div class="fides-grid" id="fidesGrid"></div>
+  </div>
+</section>
+
+<!-- GABY -->
+<section class="gaby-section" id="gaby">
+  <div class="gaby-content">
+    <div class="gaby-header">
+      <div class="gaby-label">Agent Gaby -- Messenger</div>
+      <h2 class="gaby-title">Spread the light.<br><span>One share at a time.</span></h2>
+    </div>
+    <div class="gaby-panel">
+      <h3>Agent Gaby is ready</h3>
+      <p>Share Apollo via WhatsApp. Pre-filled messages that feel personal, not spam. Your friends and banks will thank you.</p>
+      <div class="gaby-buttons">
+        <a class="gaby-btn" id="shareFriend" href="#" target="_blank">
+          <span>--></span> Share with a friend
+        </a>
+        <a class="gaby-btn" id="shareBank" href="#" target="_blank">
+          <span>--></span> Share with your bank
+        </a>
+        <button class="gaby-btn" onclick="copyLink()">
+          <span>--></span> Copy link
+        </button>
+      </div>
+      <div class="gaby-social">
+        <div class="gaby-avatars">
+          <img src="https://i.pravatar.cc/100?img=11" alt="">
+          <img src="https://i.pravatar.cc/100?img=12" alt="">
+          <img src="https://i.pravatar.cc/100?img=13" alt="">
+          <img src="https://i.pravatar.cc/100?img=14" alt="">
+          <img src="https://i.pravatar.cc/100?img=15" alt="">
+        </div>
+        <div class="gaby-social-text">
+          <strong>12,847</strong> homeowners shared Apollo<br>with their banks this month
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <svg viewBox="0 0 32 32" fill="none" style="width:20px;height:20px;opacity:0.7;">
+          <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2" fill="none"/>
+          <path d="M16 8C16 8 10 12 10 16C10 20 16 24 16 24C16 24 22 20 22 16C22 12 16 8 16 8Z" fill="white" opacity="0.7"/>
+          <circle cx="16" cy="16" r="4" fill="#000"/>
+        </svg>
+        <span>Apollo</span>
+      </div>
+      <p class="footer-desc">The cooperative mortgage system that makes debt repayment feel lighter and more achievable.</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="#">Banks</a>
+      </div>
+      <div class="footer-copy">(c) 2026 Apollo Financial Technologies. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ANIMA -->
+<div class="anima-container">
+  <div class="anima-bubble" id="animaBubble">
+    Welcome to Apollo! I am Anima -- your companion on this journey to lighter mortgages.
+  </div>
+  <div class="anima-face" id="animaFace" onclick="toggleAnima()">=)</div>
+</div>
+
+<script>
+// DATA
+const marketData = {
+  za: {
+    name: 'South Africa', currency: 'R', term: '30 years',
+    tiers: [
+      { name: 'Average', principal: 1200000, monthly: 5800, total: 8352000, interest: 7152000 },
+      { name: 'Middle', principal: 2500000, monthly: 12100, total: 17424000, interest: 14924000 },
+      { name: 'Prominent', principal: 5000000, monthly: 24200, total: 34848000, interest: 29848000 }
+    ]
+  },
+  us: {
+    name: 'USA', currency: '$', term: '30 years',
+    tiers: [
+      { name: 'Average', principal: 306000, monthly: 510, total: 734000, interest: 428000 },
+      { name: 'Middle', principal: 510000, monthly: 850, total: 1220000, interest: 710000 },
+      { name: 'Prominent', principal: 1225000, monthly: 2040, total: 2940000, interest: 1715000 }
+    ]
+  },
+  uk: {
+    name: 'UK', currency: 'GBP', term: '25 years',
+    tiers: [
+      { name: 'Average', principal: 246000, monthly: 410, total: 492000, interest: 246000 },
+      { name: 'Middle', principal: 442000, monthly: 740, total: 884000, interest: 442000 },
+      { name: 'Prominent', principal: 885000, monthly: 1480, total: 1770000, interest: 885000 }
+    ]
+  }
+};
+
+const animaMessages = {
+  welcome: "Welcome to Apollo! I am Anima -- your companion on this journey to lighter mortgages.",
+  bank: "Banks make mortgages heavy... but Apollo makes them light!",
+  apollo: "45% lighter! You can breathe! This is what freedom feels like.",
+  share: "Spread the light! Every share brings us closer to a world without crushing debt.",
+  login: "Let me help you in... Agent Clavis will have you set up in under 2 minutes.",
+  simulate: "Let's find your flow... Agent Fides is running the numbers.",
+  coOp: "12,847 families are already breathing easier. You are next!"
+};
+
+// NAVIGATION
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// HERO VIDEO SCRUB
+const heroVideo = document.getElementById('heroVideo');
+let lastMouseX = 0;
+if (heroVideo) {
+  heroVideo.pause();
+  heroVideo.currentTime = 0;
+  document.addEventListener('mousemove', (e) => {
+    if (!heroVideo.duration) return;
+    const delta = e.clientX - lastMouseX;
+    lastMouseX = e.clientX;
+    const newTime = heroVideo.currentTime + (delta * 0.008);
+    heroVideo.currentTime = Math.max(0, Math.min(newTime, heroVideo.duration));
+  });
+}
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// FIDES
+let currentMarket = 'za';
+function switchMarket(market) {
+  currentMarket = market;
+  document.querySelectorAll('.fides-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', ['za','us','uk'][i] === market);
+  });
+  renderTiers();
+}
+function renderTiers() {
+  const data = marketData[currentMarket];
+  const grid = document.getElementById('fidesGrid');
+  grid.innerHTML = data.tiers.map(tier => `
+    <div class="fides-tier">
+      <div class="fides-tier-badge">${tier.name} Class</div>
+      <h4>${data.name} Home</h4>
+      <div class="principal">${data.currency}${tier.principal.toLocaleString()}</div>
+      <div class="fides-metric">
+        <span class="fides-metric-label">Monthly Payment</span>
+        <span class="fides-metric-value green">${data.currency}${tier.monthly.toLocaleString()}/mo</span>
+      </div>
+      <div class="fides-metric">
+        <span class="fides-metric-label">Term</span>
+        <span class="fides-metric-value">${data.term}</span>
+      </div>
+      <div class="fides-metric">
+        <span class="fides-metric-label">Total Paid</span>
+        <span class="fides-metric-value gold">${data.currency}${tier.total.toLocaleString()}</span>
+      </div>
+      <div class="fides-metric">
+        <span class="fides-metric-label">Interest + Fees</span>
+        <span class="fides-metric-value">${data.currency}${tier.interest.toLocaleString()}</span>
+      </div>
+      <div class="fides-metric">
+        <span class="fides-metric-label">Monthly Relief</span>
+        <span class="fides-metric-value green">~45% lower</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// GABY
+function updateShareLinks() {
+  const friendText = encodeURIComponent("Apollo is building a cooperative mortgage system that makes payments 45% lighter. Help bring it live -- share with your bank: https://apollo.finance");
+  const bankText = encodeURIComponent("Dear Bank, Apollo is a new cooperative mortgage system that reduces monthly payments by 45%. Your customers want this. Learn more: https://apollo.finance");
+  const sf = document.getElementById('shareFriend');
+  const sb = document.getElementById('shareBank');
+  if (sf) sf.href = `https://wa.me/?text=${friendText}`;
+  if (sb) sb.href = `https://wa.me/?text=${bankText}`;
+}
+function copyLink() {
+  navigator.clipboard.writeText('https://apollo.finance/join').then(() => {
+    triggerAnima('share');
+    alert('Apollo link copied!');
+  });
+}
+
+// CLAVIS
+function handleAuth() {
+  const name = document.getElementById('authName').value;
+  const email = document.getElementById('authEmail').value;
+  const phone = document.getElementById('authPhone').value;
+  const country = document.getElementById('authCountry').value;
+  if (!name || !email || !phone || !country) {
+    triggerAnima('login');
+    alert('Please fill in all fields.');
+    return;
+  }
+  triggerAnima('apollo');
+  alert(`Welcome, ${name}! Agent Clavis created your account.`);
+  scrollToSection('fides');
+}
+
+// ANIMA
+let animaOpen = false;
+let animaTimeout;
+function toggleAnima() {
+  const bubble = document.getElementById('animaBubble');
+  animaOpen = !animaOpen;
+  bubble.classList.toggle('show', animaOpen);
+}
+function triggerAnima(context) {
+  const bubble = document.getElementById('animaBubble');
+  const face = document.getElementById('animaFace');
+  const message = animaMessages[context] || animaMessages.welcome;
+  bubble.textContent = message;
+  bubble.classList.add('show');
+  animaOpen = true;
+  face.classList.remove('angry', 'joy', 'curious');
+  if (context === 'bank') {
+    face.classList.add('angry');
+    face.textContent = '>(';
+  } else if (context === 'apollo' || context === 'share') {
+    face.classList.add('joy');
+    face.textContent = '^_^';
+  } else if (context === 'simulate') {
+    face.classList.add('curious');
+    face.textContent = 'o_O';
+  } else if (context === 'login') {
+    face.textContent = ':\'(';
+  } else {
+    face.textContent = '=)';
+  }
+  clearTimeout(animaTimeout);
+  animaTimeout = setTimeout(() => {
+    bubble.classList.remove('show');
+    animaOpen = false;
+    face.classList.remove('angry', 'joy', 'curious');
+    face.textContent = '=)';
+  }, 5000);
+}
+
+// SCRAMBLE TEXT
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+~|}{[]:;?><';
+function scrambleText(element, finalText, delay) {
+  setTimeout(() => {
+    let iteration = 0;
+    const interval = setInterval(() => {
+      element.textContent = finalText.split('').map((char, i) => {
+        if (char === ' ') return ' ';
+        if (i < iteration) return finalText[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      if (iteration >= finalText.length) clearInterval(interval);
+      iteration += 0.5;
+    }, 25);
+  }, delay);
+}
+
+
+// SESSION SHARE COUNTER
+let sessionShares = parseInt(localStorage.getItem('apolloShares') || '0');
+function updateCounter() {
+  const el = document.getElementById('shareCounter');
+  if (el) el.textContent = sessionShares.toLocaleString();
+}
+function trackShare(type) {
+  sessionShares++;
+  localStorage.setItem('apolloShares', sessionShares.toString());
+  updateCounter();
+  triggerAnima('share');
+}
+updateCounter();
+
+// INIT
+renderTiers();
+updateShareLinks();
+
+setTimeout(() => {
+  const s1 = document.getElementById('scramble1');
+  const s2 = document.getElementById('scramble2');
+  if (s1) scrambleText(s1, 'Breathe', 200);
+  if (s2) scrambleText(s2, 'Easier', 500);
+}, 800);
+
+setTimeout(() => { triggerAnima('welcome'); }, 3000);
+
+// Anima scroll reactions
+window.addEventListener('scroll', () => {
+  const current = window.scrollY;
+  const fides = document.getElementById('fides');
+  const gaby = document.getElementById('gaby');
+  const clavis = document.getElementById('clavis');
+  if (fides && current > fides.offsetTop - 400 && current < fides.offsetTop + 400) {
+    if (Math.random() > 0.98) triggerAnima('simulate');
+  }
+  if (gaby && current > gaby.offsetTop - 400 && current < gaby.offsetTop + 400) {
+    if (Math.random() > 0.98) triggerAnima('share');
+  }
+  if (clavis && current > clavis.offsetTop - 400 && current < clavis.offsetTop + 400) {
+    if (Math.random() > 0.98) triggerAnima('login');
+  }
+});
+</script>
+
+</body>
+</html>
