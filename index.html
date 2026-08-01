@@ -1,1022 +1,642 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apollo - Breathe Easier</title>
-  <meta property="og:title" content="Apollo Prototype">
-<meta property="og:description" content="Cooperative mortgage system demo">
-<meta property="og:url" content="https://christiankat-2.github.io/Apollo-2/">
-<meta property="og:image" content="https://yourimageurl.com/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Anton+SC&display=swap" rel="stylesheet">
-<style>
-:root {
-  --sage: #8B9A7D;
-  --trust: #4A8FB5;
-  --gold: #C9A96E;
-  --warm: #D4A574;
-  --font-mono: 'Space Mono', monospace;
-  --font-display: 'Anton SC', sans-serif;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-mono);
-  background: #000;
-  color: #fff;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #000; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApolloFlow — Smarter Lending</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* NAVBAR */
-.navbar {
-  position: fixed; top: 0; left: 0; right: 0;
-  height: 80px; z-index: 50;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 24px;
-  opacity: 0; animation: fadeIn 0.8s ease 0.8s forwards;
-}
-@keyframes fadeIn { to { opacity: 1; } }
-.nav-left { display: flex; align-items: center; gap: 8px; }
-.nav-pill {
-  height: 48px; padding: 0 20px;
-  background: rgba(255,255,255,0.15);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-radius: 14px;
-  display: flex; align-items: center; gap: 10px;
-  cursor: pointer; transition: all 0.3s ease;
-}
-.nav-pill:hover { background: rgba(255,255,255,0.22); transform: scale(1.02); }
-.nav-logo-svg { width: 18px; height: 18px; }
-.nav-logo-text { font-size: 16px; font-weight: 500; letter-spacing: -0.02em; color: #fff; }
-.nav-cta {
-  height: 48px; padding: 0 24px;
-  background: #fff; color: #000;
-  border-radius: 100px; font-size: 14px; font-weight: 600;
-  display: flex; align-items: center; gap: 8px;
-  cursor: pointer; transition: all 0.3s ease;
-  border: none; font-family: var(--font-mono);
-}
-.nav-cta:hover { background: #e2e2e6; transform: scale(1.03); }
-@media (max-width: 767px) {
-  .navbar { height: 64px; padding: 0 16px; }
-  .nav-pill { height: 36px; padding: 0 14px; }
-  .nav-logo-text { font-size: 13px; }
-  .nav-cta { height: 36px; padding: 0 14px; font-size: 13px; }
-}
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
 
-/* HERO */
-.hero {
-  position: relative; width: 100%;
-  height: 100vh; height: 100dvh;
-  overflow: hidden; display: flex; flex-direction: column;
-}
-.hero-video {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; z-index: 0;
-}
-.hero-overlay {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.4); z-index: 1;
-}
-.hero-dots {
-  position: absolute; inset: 0;
-  background-image: radial-gradient(#ffffff 1px, transparent 1px);
-  background-size: 24px 24px; opacity: 0.05;
-  pointer-events: none; z-index: 2;
-}
-.hero-watermark {
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, calc(-50% + 50px));
-  font-family: var(--font-display);
-  font-size: clamp(120px, 30vw, 521px);
-  text-transform: uppercase; letter-spacing: -4px; line-height: 1;
-  white-space: nowrap; z-index: 2; pointer-events: none;
-  background: radial-gradient(circle, rgba(142,127,148,0) 0%, #8E7F94 70%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; opacity: 0.10;
-}
-.hero-content {
-  position: relative; z-index: 3; flex: 1;
-  display: flex; flex-direction: column;
-  padding: 80px 24px 32px; justify-content: flex-end;
-}
-@media (min-width: 640px) { .hero-content { padding: 96px 24px 48px; } }
-@media (min-width: 768px) { .hero-content { padding: 96px 32px 48px; } }
+    /* Liquid Glass */
+    .liquid-glass {
+      background: rgba(0, 0, 0, 0.4);
+      background-blend-mode: luminosity;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 20%,
+        rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+        rgba(255,255,255,0.1) 80%, rgba(255,255,255,0.3) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
 
-.hero-bottom {
-  display: flex; flex-direction: column; gap: 24px;
-}
-@media (min-width: 768px) {
-  .hero-bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; }
-}
-.hero-left { display: flex; flex-direction: column; gap: 16px; }
-.hero-h1 {
-  font-size: clamp(40px, 10vw, 100px);
-  font-weight: 300; line-height: 0.95; letter-spacing: -0.03em; color: #fff;
-}
-.hero-h1 span { color: var(--sage); }
-.hero-desc {
-  max-width: 320px; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.6);
-}
-@media (min-width: 640px) { .hero-desc { font-size: 15px; max-width: 380px; } }
-.hero-right { text-align: left; }
-@media (min-width: 768px) { .hero-right { text-align: right; } }
-.hero-right .hero-h1 { color: rgba(255,255,255,0.4); }
-.hero-right .hero-h1 span { color: var(--gold); }
-.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-.hero-btn {
-  padding: 14px 28px; border-radius: 100px; font-size: 14px; font-weight: 600;
-  cursor: pointer; transition: all 0.3s ease; border: none;
-  font-family: var(--font-mono); text-decoration: none;
-  display: inline-flex; align-items: center; gap: 8px;
-}
-.hero-btn-primary { background: var(--sage); color: #000; }
-.hero-btn-primary:hover { background: #a8b89a; transform: translateY(-2px); }
-.hero-btn-glass {
-  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
-  color: #fff; border: 1px solid rgba(255,255,255,0.2);
-}
-.hero-btn-glass:hover { background: rgba(255,255,255,0.2); }
+    /* Character Animation */
+    .char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateX(-18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+      will-change: opacity, transform;
+    }
+    .char.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .char-space {
+      display: inline-block;
+      width: 0.25em;
+    }
 
-/* SECTIONS */
-.section {
-  position: relative; min-height: 100vh; min-height: 100dvh;
-  overflow: hidden; display: flex; flex-direction: column;
-}
-.section-video {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; z-index: 0;
-}
-.section-overlay {
-  position: absolute; inset: 0;
-  background: rgba(0,0,0,0.5); z-index: 1;
-}
-.section-gradient-top {
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 180px;
-  background: linear-gradient(to bottom, #010103, transparent); z-index: 2;
-}
-.section-content {
-  position: relative; z-index: 3; flex: 1;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 120px 24px 80px;
-}
+    /* Fade In */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1000ms ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+    }
 
-.cinematic-text {
-  max-width: 1000px; margin: 0 auto; text-align: center;
-  perspective: 400px; padding: 0 24px;
-}
-.cinematic-text p {
-  font-size: clamp(22px, 3.5vw, 42px); line-height: 1.35;
-  letter-spacing: -0.02em; color: #fff;
-  transform: rotateX(24deg); user-select: none;
-}
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 800ms ease, transform 800ms ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-.metrics-content {
-  max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 24px;
-}
-.metrics-subtitle {
-  font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 80px;
-}
-.metrics-grid {
-  display: grid; grid-template-columns: 1fr; gap: 64px;
-}
-@media (min-width: 768px) { .metrics-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
-.metric-item { text-align: center; }
-.metric-value {
-  font-size: clamp(48px, 10vw, 96px); font-weight: 300;
-  letter-spacing: -0.04em; line-height: 1; color: #fff;
-}
-.metric-label {
-  font-size: 13px; color: rgba(255,255,255,0.4);
-  margin-top: 16px; letter-spacing: 0.05em;
-}
+    /* Inputs */
+    input[type="number"] {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      transition: all 0.3s ease;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"]:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.08);
+    }
 
-.tech-content {
-  max-width: 1400px; margin: 0 auto; width: 100%;
-  padding: 0 32px; display: flex; flex-direction: column; height: 100%;
-}
-.tech-top { display: flex; flex-direction: column; gap: 24px; }
-@media (min-width: 768px) {
-  .tech-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
-}
-.tech-heading {
-  font-size: clamp(36px, 8vw, 72px); font-weight: 300;
-  line-height: 0.95; letter-spacing: -0.03em; color: #fff;
-}
-.tech-heading span { color: var(--trust); }
-.tech-desc {
-  font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.5); max-width: 280px;
-}
-@media (min-width: 768px) { .tech-desc { text-align: right; padding-top: 8px; font-size: 15px; } }
-.tech-spacer { flex: 1; }
-.tech-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px;
-}
-@media (min-width: 768px) { .tech-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-.tech-item h4 { font-size: 14px; font-weight: 400; color: #fff; margin-bottom: 8px; }
-.tech-item p { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.4); }
-@media (min-width: 640px) { .tech-item h4 { font-size: 16px; } .tech-item p { font-size: 14px; } }
+    /* Cards */
+    .apollo-card {
+      background: linear-gradient(135deg, rgba(0,150,255,0.08) 0%, rgba(0,0,0,0.3) 100%);
+      border: 1px solid rgba(0,150,255,0.25);
+      position: relative;
+    }
+    .apollo-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,150,255,0.5), transparent);
+    }
+    .traditional-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
 
-.arch-section {
-  background: #000; min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 120px 24px;
-}
-.arch-content { max-width: 700px; text-align: center; }
-.arch-subtitle {
-  font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: rgba(255,255,255,0.4); margin-bottom: 32px;
-}
-.arch-heading {
-  font-size: clamp(28px, 6vw, 56px); font-weight: 300;
-  line-height: 1.15; letter-spacing: -0.02em; color: #fff; margin-bottom: 40px;
-}
-.arch-desc {
-  font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.45);
-  max-width: 500px; margin: 0 auto 64px;
-}
-@media (min-width: 640px) { .arch-desc { font-size: 17px; } }
-.arch-cards { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.arch-card {
-  width: 100%; max-width: 480px; height: 72px;
-  border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 24px; transition: all 0.3s ease;
-}
-.arch-card:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.02); }
-.arch-card-left {
-  font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
-}
-.arch-card-right { font-size: 16px; font-weight: 300; color: #fff; }
-@media (min-width: 640px) { .arch-card-right { font-size: 18px; } }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
 
-/* FIDES */
-.fides-section {
-  background: #000; padding: 120px 24px; position: relative;
-}
-.fides-section::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(74,143,181,0.08) 0%, transparent 50%);
-  pointer-events: none;
-}
-.fides-content { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
-.fides-header { text-align: center; margin-bottom: 64px; }
-.fides-label {
-  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--trust); margin-bottom: 16px;
-}
-.fides-title {
-  font-size: clamp(28px, 5vw, 56px); font-weight: 300;
-  line-height: 1.1; letter-spacing: -0.02em; color: #fff; margin-bottom: 16px;
-}
-.fides-title span { color: var(--sage); }
-.fides-desc {
-  font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.5);
-  max-width: 500px; margin: 0 auto;
-}
-.fides-tabs {
-  display: flex; justify-content: center; gap: 8px;
-  margin-bottom: 48px; flex-wrap: wrap;
-}
-.fides-tab {
-  padding: 12px 24px; border-radius: 100px; font-size: 13px; font-weight: 600;
-  cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
-  background: transparent; color: rgba(255,255,255,0.6);
-  transition: all 0.3s; font-family: var(--font-mono);
-}
-.fides-tab:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.9); }
-.fides-tab.active { background: var(--trust); color: #000; border-color: var(--trust); }
-.fides-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-@media (min-width: 768px) { .fides-grid { grid-template-columns: repeat(3, 1fr); } }
-.fides-tier {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
-  padding: 32px; transition: all 0.4s ease;
-}
-.fides-tier:hover {
-  border-color: rgba(255,255,255,0.2);
-  background: rgba(255,255,255,0.05); transform: translateY(-4px);
-}
-.fides-tier-badge {
-  display: inline-block; padding: 4px 12px; border-radius: 100px;
-  font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.1em; margin-bottom: 20px;
-  background: rgba(139,154,125,0.15); color: var(--sage);
-}
-.fides-tier h4 { font-size: 20px; font-weight: 400; color: #fff; margin-bottom: 4px; }
-.fides-tier .principal { font-size: 14px; color: var(--trust); margin-bottom: 24px; opacity: 0.8; }
-.fides-metric {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.fides-metric:last-child { border-bottom: none; }
-.fides-metric-label { font-size: 12px; color: rgba(255,255,255,0.4); }
-.fides-metric-value { font-size: 13px; font-weight: 700; color: #fff; }
-.fides-metric-value.green { color: var(--sage); }
-.fides-metric-value.gold { color: var(--gold); }
+    /* Video */
+    .video-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
 
-/* GABY */
-.gaby-section { padding: 120px 24px; position: relative; overflow: hidden; }
-.gaby-section::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, rgba(37,211,102,0.08) 0%, rgba(18,140,126,0.08) 100%);
-  z-index: 0;
-}
-.gaby-content { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
-.gaby-header { text-align: center; margin-bottom: 64px; }
-.gaby-label {
-  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--sage); margin-bottom: 16px;
-}
-.gaby-title {
-  font-size: clamp(28px, 5vw, 56px); font-weight: 300;
-  line-height: 1.1; color: #fff; margin-bottom: 16px;
-}
-.gaby-title span { color: var(--gold); }
-.gaby-panel {
-  background: linear-gradient(135deg, rgba(37,211,102,0.1) 0%, rgba(18,140,126,0.1) 100%);
-  border: 1px solid rgba(37,211,102,0.2); border-radius: 24px;
-  padding: 48px; position: relative; overflow: hidden;
-}
-.gaby-panel::before {
-  content: ''; position: absolute; top: -50%; right: -20%;
-  width: 400px; height: 400px;
-  background: rgba(37,211,102,0.05); border-radius: 50%;
-}
-.gaby-panel h3 { font-size: 24px; font-weight: 400; margin-bottom: 12px; position: relative; }
-.gaby-panel p {
-  color: rgba(255,255,255,0.6); margin-bottom: 32px;
-  max-width: 450px; position: relative; font-size: 14px; line-height: 1.6;
-}
-.gaby-buttons { display: flex; flex-wrap: wrap; gap: 12px; position: relative; }
-.gaby-btn {
-  display: flex; align-items: center; gap: 10px;
-  padding: 14px 24px; background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(10px); border-radius: 100px; color: #fff;
-  font-size: 13px; font-weight: 600; cursor: pointer;
-  border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s;
-  text-decoration: none; font-family: var(--font-mono);
-}
-.gaby-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-2px); }
-.gaby-social {
-  display: flex; align-items: center; gap: 16px;
-  margin-top: 40px; padding-top: 32px;
-  border-top: 1px solid rgba(255,255,255,0.1); position: relative;
-}
-.gaby-avatars { display: flex; }
-.gaby-avatars img {
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 2px solid #000; margin-left: -10px; object-fit: cover;
-}
-.gaby-avatars img:first-child { margin-left: 0; }
-.gaby-social-text { font-size: 13px; color: rgba(255,255,255,0.7); }
-.gaby-social-text strong { color: #fff; font-weight: 700; }
+    html { scroll-behavior: smooth; }
 
-/* CLAVIS */
-.clavis-section { padding: 120px 24px; position: relative; }
-.clavis-section::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 80% 20%, rgba(74,143,181,0.06) 0%, transparent 50%);
-  pointer-events: none;
-}
-.clavis-content { max-width: 600px; margin: 0 auto; position: relative; z-index: 1; }
-.clavis-header { text-align: center; margin-bottom: 48px; }
-.clavis-label {
-  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--trust); margin-bottom: 16px;
-}
-.clavis-title {
-  font-size: clamp(28px, 5vw, 48px); font-weight: 300;
-  line-height: 1.1; color: #fff; margin-bottom: 16px;
-}
-.clavis-panel {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 40px;
-}
-.clavis-input {
-  width: 100%; padding: 16px 20px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.15);
-  background: rgba(255,255,255,0.03); color: #fff;
-  font-size: 14px; font-family: var(--font-mono);
-  margin-bottom: 16px; outline: none; transition: all 0.3s;
-}
-.clavis-input:focus { border-color: var(--trust); background: rgba(255,255,255,0.06); }
-.clavis-input::placeholder { color: rgba(255,255,255,0.3); }
-.clavis-select {
-  width: 100%; padding: 16px 20px; border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.15);
-  background: rgba(255,255,255,0.03); color: #fff;
-  font-size: 14px; font-family: var(--font-mono);
-  margin-bottom: 24px; outline: none; cursor: pointer;
-}
-.clavis-select option { background: #1a1a2e; color: #fff; }
-.clavis-btn {
-  width: 100%; padding: 16px; border-radius: 100px; border: none;
-  background: var(--trust); color: #000; font-size: 14px; font-weight: 700;
-  cursor: pointer; transition: all 0.3s; font-family: var(--font-mono);
-}
-.clavis-btn:hover { background: #5aa3c9; transform: translateY(-2px); }
-.clavis-skip {
-  display: block; text-align: center; margin-top: 16px;
-  color: rgba(255,255,255,0.4); font-size: 13px;
-  cursor: pointer; transition: color 0.3s; text-decoration: none;
-}
-.clavis-skip:hover { color: rgba(255,255,255,0.7); }
-
-/* FOOTER */
-.footer {
-  background: #000; border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 80px 24px 40px;
-}
-.footer-content {
-  max-width: 1200px; margin: 0 auto;
-  display: flex; flex-direction: column; gap: 48px;
-}
-@media (min-width: 768px) { .footer-content { flex-direction: row; } }
-.footer-left { flex: 1; }
-.footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.footer-logo svg { width: 20px; height: 20px; opacity: 0.7; }
-.footer-logo span {
-  font-size: 15px; font-weight: 500;
-  color: rgba(255,255,255,0.7); letter-spacing: -0.02em;
-}
-.footer-desc {
-  font-size: 14px; line-height: 1.6;
-  color: rgba(255,255,255,0.4); max-width: 320px;
-}
-.footer-right { display: flex; flex-direction: column; justify-content: space-between; }
-.footer-links { display: flex; gap: 24px; margin-bottom: 32px; }
-.footer-links a {
-  color: rgba(255,255,255,0.5); text-decoration: none;
-  font-size: 13px; transition: color 0.3s;
-}
-.footer-links a:hover { color: #fff; }
-.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
-
-/* ANIMA */
-.anima-container {
-  position: fixed; bottom: 24px; right: 24px; z-index: 200;
-  display: flex; flex-direction: column; align-items: flex-end;
-  gap: 12px; pointer-events: none;
-}
-.anima-bubble {
-  background: rgba(20,20,30,0.95); backdrop-filter: blur(20px);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 16px 20px; border-radius: 20px 20px 4px 20px;
-  max-width: 280px; font-size: 13px; line-height: 1.5;
-  color: rgba(255,255,255,0.9);
-  opacity: 0; transform: translateY(10px) scale(0.95);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto;
-}
-.anima-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
-.anima-face {
-  width: 56px; height: 56px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--warm) 100%);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 28px; cursor: pointer;
-  box-shadow: 0 8px 32px rgba(201,169,110,0.3);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  pointer-events: auto; animation: float 3s ease-in-out infinite;
-}
-.anima-face:hover { transform: scale(1.1); }
-.anima-face.angry {
-  background: linear-gradient(135deg, #C75B5B 0%, #A04040 100%);
-  box-shadow: 0 8px 32px rgba(199,91,91,0.3);
-}
-.anima-face.joy {
-  background: linear-gradient(135deg, var(--sage) 0%, #6B8E5A 100%);
-  box-shadow: 0 8px 32px rgba(139,154,125,0.3);
-}
-.anima-face.curious {
-  background: linear-gradient(135deg, var(--trust) 0%, #2C5F7C 100%);
-  box-shadow: 0 8px 32px rgba(74,143,181,0.3);
-}
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-/* REVEAL */
-.reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.215, 0.610, 0.355, 1.000); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-@media (prefers-reduced-motion: reduce) {
-  *,*::before,*::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}
-</style>
+    .glow-blue { text-shadow: 0 0 40px rgba(0,150,255,0.3); }
+    .glow-green { text-shadow: 0 0 40px rgba(34,197,94,0.3); }
+  </style>
 </head>
-<body>
+<body class="antialiased">
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="nav-left">
-    <div class="nav-pill" onclick="scrollToSection('hero')">
-      <svg class="nav-logo-svg" viewBox="0 0 32 32" fill="none">
-        <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2" fill="none"/>
-        <path d="M16 8C16 8 10 12 10 16C10 20 16 24 16 24C16 24 22 20 22 16C22 12 16 8 16 8Z" fill="white"/>
-        <circle cx="16" cy="16" r="4" fill="#000"/>
-      </svg>
-      <span class="nav-logo-text">Apollo</span>
-    </div>
-  </div>
-  <button class="nav-cta" onclick="scrollToSection('gaby')">
-    <span>+</span> Share Apollo
-  </button>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto"
-    poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect fill='%23000' width='1' height='1'/%3E%3C/svg%3E">
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_083515_290e5a10-0b95-41af-a5e2-32b6389baa4d.mp4" type="video/mp4">
+  <!-- VIDEO BACKGROUND -->
+  <video autoplay loop muted playsinline class="video-bg">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260403_050628_c4e32401-fab4-4a27-b7a8-6e9291cd5959.mp4" type="video/mp4">
   </video>
-  <div class="hero-overlay"></div>
-  <div class="hero-dots"></div>
-  <div class="hero-watermark">FIDES</div>
-  <div class="hero-content">
-    <div class="hero-bottom">
-      <div class="hero-left">
-        <h1 class="hero-h1">
-          <span id="scramble1">Breathe</span><br>
-          <span id="scramble2">Easier</span>
-        </h1>
-        <p class="hero-desc">
-          Apollo uses the QA-FSMF algorithm to restructure your mortgage into manageable flows.
-          <span style="color: var(--sage);">45% lighter monthly payments.</span> Same home. More breathing room.
-        </p>
-        <div class="hero-ctas">
-          <button class="hero-btn hero-btn-primary" onclick="scrollToSection('fides')">See your flow</button>
-          <button class="hero-btn hero-btn-glass" onclick="scrollToSection('gaby')">Bring it live</button>
-        </div>
-      </div>
-      <div class="hero-right">
-        <h1 class="hero-h1">
-          <span style="color: var(--gold);">One</span><br>
-          Mission
-        </h1>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- AGENTS OVERVIEW -->
-<section class="section" id="agents">
-  <video class="section-video" autoplay muted loop playsinline>
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_092455_089c54f8-3b03-4966-9df1-e9746063d0ef.mp4" type="video/mp4">
-  </video>
-  <div class="section-overlay"></div>
-  <div class="section-gradient-top"></div>
-  <div class="section-content">
-    <div class="cinematic-text">
-      <p>
-        A cooperative mortgage system built on the architecture of trust.
-        Apollo translates crushing debt into manageable flows.
-        Every payment becomes lighter, structured, and visible.
-        It continuously reconstructs your financial state as a dynamic relief map.
-        Economic noise is filtered into actionable breathing room.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- METRICS -->
-<section class="section" id="metrics">
-  <video class="section-video" autoplay muted loop playsinline>
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095810_ecea3dd2-fc5e-4e41-8696-4219290b6589.mp4" type="video/mp4">
-  </video>
-  <div class="section-overlay"></div>
-  <div class="section-content">
-    <div class="metrics-content">
-      <div class="metrics-subtitle reveal">Performance Metrics</div>
-      <div class="metrics-grid">
-        <div class="metric-item reveal">
-          <div class="metric-value" style="color: var(--sage);">45%</div>
-          <div class="metric-label">Monthly Relief</div>
-        </div>
-        <div class="metric-item reveal">
-          <div class="metric-value" style="color: var(--trust);">3</div>
-          <div class="metric-label">Global Markets</div>
-        </div>
-        <div class="metric-item reveal">
-          <div class="metric-value" style="color: var(--gold);">5</div>
-          <div class="metric-label">Apollo Agents</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECHNOLOGY -->
-<section class="section" id="tech">
-  <video class="section-video" autoplay muted loop playsinline>
-    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_095750_32a52ce0-2005-45c9-9093-41f03fde9530.mp4" type="video/mp4">
-  </video>
-  <div class="section-overlay"></div>
-  <div class="section-content" style="padding-top: 48px;">
-    <div class="tech-content">
-      <div class="tech-top">
-        <div>
-          <h2 class="tech-heading reveal">
-            Adaptive<br>
-            <span>Intelligence</span>
-          </h2>
-        </div>
-        <p class="tech-desc reveal">
-          The QA-FSMF algorithm learns your mortgage baseline within minutes. From there, every payment is mapped, predicted, and optimized in real time across South Africa, the USA, and the UK.
-        </p>
-      </div>
-      <div class="tech-spacer"></div>
-      <div class="tech-grid">
-        <div class="tech-item reveal">
-          <h4>Flow Mapping</h4>
-          <p>Real-time spatial reconstruction of your mortgage into manageable payment regions.</p>
-        </div>
-        <div class="tech-item reveal">
-          <h4>Risk Isolation</h4>
-          <p>Separates crushing debt from sustainable repayment patterns.</p>
-        </div>
-        <div class="tech-item reveal">
-          <h4>State Prediction</h4>
-          <p>Anticipates financial stress before it becomes default.</p>
-        </div>
-        <div class="tech-item reveal">
-          <h4>Loop Feedback</h4>
-          <p>Closed-loop adjustment based on cooperative pool correlation.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ARCHITECTURE -->
-<section class="arch-section" id="architecture">
-  <div class="arch-content">
-    <div class="arch-subtitle reveal">Architecture</div>
-    <h2 class="arch-heading reveal">Five agents.<br>Zero friction.</h2>
-    <p class="arch-desc reveal">
-      Fides runs the simulation. Gaby spreads the word. Clavis guards the gate.
-      Anima brings the soul. Aether holds it all together.
-    </p>
-    <div class="arch-cards">
-      <div class="arch-card reveal" onclick="scrollToSection('fides')">
-        <span class="arch-card-left">Agent 1</span>
-        <span class="arch-card-right">Fides -- Simulate</span>
-      </div>
-      <div class="arch-card reveal" onclick="scrollToSection('gaby')">
-        <span class="arch-card-left">Agent 2</span>
-        <span class="arch-card-right">Gaby -- Spread</span>
-      </div>
-      <div class="arch-card reveal" onclick="scrollToSection('partnership')">
-        <span class="arch-card-left">Agent 3</span>
-        <span class="arch-card-right">Clavis -- Authenticate</span>
-      </div>
-      <div class="arch-card reveal" onclick="triggerAnima('welcome')">
-        <span class="arch-card-left">Agent 4</span>
-        <span class="arch-card-right">Anima -- Feel</span>
-      </div>
-      <div class="arch-card reveal" onclick="scrollToSection('hero')">
-        <span class="arch-card-left">Agent 5</span>
-        <span class="arch-card-right">Aether -- Host</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FIDES -->
-<section class="fides-section" id="fides">
-  <div class="fides-content">
-    <div class="fides-header">
-      <div class="fides-label">Agent Fides -- Simulation</div>
-      <h2 class="fides-title">See your new flow.<br><span>Across three markets.</span></h2>
-      <p class="fides-desc">Select your market and tier. Agent Fides runs the QA-FSMF algorithm and shows you exactly what Apollo can do.</p>
-    </div>
-    <div class="fides-tabs">
-      <button class="fides-tab active" onclick="switchMarket('za')">South Africa</button>
-      <button class="fides-tab" onclick="switchMarket('us')">USA</button>
-      <button class="fides-tab" onclick="switchMarket('uk')">UK</button>
-    </div>
-    <div class="fides-grid" id="fidesGrid"></div>
-  </div>
-</section>
-
-<!-- GABY -->
-<section class="gaby-section" id="gaby">
-  <div class="gaby-content">
-    <div class="gaby-header">
-      <div class="gaby-label">Agent Gaby -- Messenger</div>
-      <h2 class="gaby-title">Spread the light.<br><span>One share at a time.</span></h2>
-    </div>
-    <div class="gaby-panel">
-      <h3>Agent Gaby is ready</h3>
-      <p>Share Apollo via WhatsApp. Pre-filled messages that feel personal, not spam. Your friends and banks will thank you.</p>
-      <div class="gaby-buttons">
-        <a class="gaby-btn" id="shareFriend" href="#" target="_blank">
-          <span>--></span> Share with a friend
-        </a>
-        <a class="gaby-btn" id="shareBank" href="#" target="_blank">
-          <span>--></span> Share with your bank
-        </a>
-        <button class="gaby-btn" onclick="copyLink()">
-          <span>--></span> Copy link
-        </button>
-      </div>
-      <div class="gaby-social">
-        <div class="gaby-avatars">
-          <img src="https://i.pravatar.cc/100?img=11" alt="">
-          <img src="https://i.pravatar.cc/100?img=12" alt="">
-          <img src="https://i.pravatar.cc/100?img=13" alt="">
-          <img src="https://i.pravatar.cc/100?img=14" alt="">
-          <img src="https://i.pravatar.cc/100?img=15" alt="">
-        </div>
-        <div class="gaby-social-text">
-          <strong>12,847</strong> homeowners shared Apollo<br>with their banks this month
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-left">
-      <div class="footer-logo">
-        <svg viewBox="0 0 32 32" fill="none" style="width:20px;height:20px;opacity:0.7;">
-          <circle cx="16" cy="16" r="14" stroke="white" stroke-width="2" fill="none"/>
-          <path d="M16 8C16 8 10 12 10 16C10 20 16 24 16 24C16 24 22 20 22 16C22 12 16 8 16 8Z" fill="white" opacity="0.7"/>
-          <circle cx="16" cy="16" r="4" fill="#000"/>
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 px-6 md:px-12 lg:px-16 pt-6">
+    <div class="liquid-glass rounded-xl px-4 py-2.5 flex items-center justify-between">
+      <a href="#" class="flex items-center">
+        <svg viewBox="0 0 260 70" class="h-8 w-auto">
+          <path d="M18 55 L38 12 L58 55" fill="none" stroke="url(#aGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M26 38 L50 38" stroke="url(#aGrad)" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="68" y="44" fill="white" font-family="Inter, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.02em">pollo</text>
+          <text x="145" y="44" fill="#00A8FF" font-family="Inter, sans-serif" font-size="24" font-weight="600" letter-spacing="-0.02em">Flow</text>
+          <circle cx="218" cy="26" r="2.5" fill="#00A8FF"/>
+          <path d="M68 54 Q145 63 218 54" fill="none" stroke="#00A8FF" stroke-width="1.2" stroke-linecap="round"/>
+          <text x="68" y="66" fill="#00A8FF" font-family="Inter, sans-serif" font-size="8" font-weight="500" letter-spacing="3.5">FINTECH</text>
+          <defs>
+            <linearGradient id="aGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#0055AA"/>
+              <stop offset="100%" stop-color="#66CCFF"/>
+            </linearGradient>
+          </defs>
         </svg>
-        <span>Apollo</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-gray-200">
+        <a href="#calculator" class="hover:text-white transition-colors duration-200">Calculator</a>
+        <a href="#how-it-works" class="hover:text-white transition-colors duration-200">How It Works</a>
+        <a href="#comparison" class="hover:text-white transition-colors duration-200">Comparison</a>
       </div>
-      <p class="footer-desc">The cooperative mortgage system that makes debt repayment feel lighter and more achievable.</p>
+      <a href="#calculator" class="bg-white text-black px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors duration-200">Try Calculator</a>
     </div>
-    <div class="footer-right">
-      <div class="footer-links">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Contact</a>
-        <a href="#">Banks</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="min-h-screen flex flex-col justify-end px-6 md:px-12 lg:px-16 pb-12 lg:pb-16 pt-28">
+    <div class="lg:grid lg:grid-cols-2 lg:items-end gap-8">
+      <div>
+        <h1 id="hero-heading" class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal mb-4" style="letter-spacing: -0.04em;"></h1>
+        <p id="hero-subheading" class="text-base md:text-lg text-gray-300 mb-6 fade-in max-w-xl leading-relaxed">
+          We transform lending into a lighter, smarter experience — reducing borrower burden by 59% while increasing institutional returns by 64%.
+        </p>
+        <div id="hero-buttons" class="flex flex-wrap gap-4 fade-in">
+          <a href="#calculator" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 inline-block text-center">Try Calculator</a>
+          <a href="#how-it-works" class="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">Learn More</a>
+        </div>
       </div>
-      <div class="footer-copy">(c) 2026 Apollo Financial Technologies. All rights reserved.</div>
-    </div>
-  </div>
-</footer>
-
-<!-- ANIMA -->
-<div class="anima-container">
-  <div class="anima-bubble" id="animaBubble">
-    Welcome to Apollo! I am Anima -- your companion on this journey to lighter mortgages.
-  </div>
-  <div class="anima-face" id="animaFace" onclick="toggleAnima()">=)</div>
-</div>
-
-<script>
-// DATA
-const marketData = {
-  za: {
-    name: 'South Africa', currency: 'R', term: '30 years',
-    tiers: [
-      { name: 'Average', principal: 1200000, monthly: 5800, total: 8352000, interest: 7152000 },
-      { name: 'Middle', principal: 2500000, monthly: 12100, total: 17424000, interest: 14924000 },
-      { name: 'Prominent', principal: 5000000, monthly: 24200, total: 34848000, interest: 29848000 }
-    ]
-  },
-  us: {
-    name: 'USA', currency: '$', term: '30 years',
-    tiers: [
-      { name: 'Average', principal: 306000, monthly: 510, total: 734000, interest: 428000 },
-      { name: 'Middle', principal: 510000, monthly: 850, total: 1220000, interest: 710000 },
-      { name: 'Prominent', principal: 1225000, monthly: 2040, total: 2940000, interest: 1715000 }
-    ]
-  },
-  uk: {
-    name: 'UK', currency: 'GBP', term: '25 years',
-    tiers: [
-      { name: 'Average', principal: 246000, monthly: 410, total: 492000, interest: 246000 },
-      { name: 'Middle', principal: 442000, monthly: 740, total: 884000, interest: 442000 },
-      { name: 'Prominent', principal: 885000, monthly: 1480, total: 1770000, interest: 885000 }
-    ]
-  }
-};
-
-const animaMessages = {
-  welcome: "Welcome to Apollo! I am Anima -- your companion on this journey to lighter mortgages.",
-  bank: "Banks make mortgages heavy... but Apollo makes them light!",
-  apollo: "45% lighter! You can breathe! This is what freedom feels like.",
-  share: "Spread the light! Every share brings us closer to a world without crushing debt.",
-  login: "Let me help you in... Agent Clavis will have you set up in under 2 minutes.",
-  simulate: "Let's find your flow... Agent Fides is running the numbers.",
-  coOp: "12,847 families are already breathing easier. You are next!"
-};
-
-// NAVIGATION
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// HERO VIDEO SCRUB
-const heroVideo = document.getElementById('heroVideo');
-let lastMouseX = 0;
-if (heroVideo) {
-  heroVideo.pause();
-  heroVideo.currentTime = 0;
-  document.addEventListener('mousemove', (e) => {
-    if (!heroVideo.duration) return;
-    const delta = e.clientX - lastMouseX;
-    lastMouseX = e.clientX;
-    const newTime = heroVideo.currentTime + (delta * 0.008);
-    heroVideo.currentTime = Math.max(0, Math.min(newTime, heroVideo.duration));
-  });
-}
-
-// SCROLL REVEAL
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// FIDES
-let currentMarket = 'za';
-function switchMarket(market) {
-  currentMarket = market;
-  document.querySelectorAll('.fides-tab').forEach((tab, i) => {
-    tab.classList.toggle('active', ['za','us','uk'][i] === market);
-  });
-  renderTiers();
-}
-function renderTiers() {
-  const data = marketData[currentMarket];
-  const grid = document.getElementById('fidesGrid');
-  grid.innerHTML = data.tiers.map(tier => `
-    <div class="fides-tier">
-      <div class="fides-tier-badge">${tier.name} Class</div>
-      <h4>${data.name} Home</h4>
-      <div class="principal">${data.currency}${tier.principal.toLocaleString()}</div>
-      <div class="fides-metric">
-        <span class="fides-metric-label">Monthly Payment</span>
-        <span class="fides-metric-value green">${data.currency}${tier.monthly.toLocaleString()}/mo</span>
-      </div>
-      <div class="fides-metric">
-        <span class="fides-metric-label">Term</span>
-        <span class="fides-metric-value">${data.term}</span>
-      </div>
-      <div class="fides-metric">
-        <span class="fides-metric-label">Total Paid</span>
-        <span class="fides-metric-value gold">${data.currency}${tier.total.toLocaleString()}</span>
-      </div>
-      <div class="fides-metric">
-        <span class="fides-metric-label">Interest + Fees</span>
-        <span class="fides-metric-value">${data.currency}${tier.interest.toLocaleString()}</span>
-      </div>
-      <div class="fides-metric">
-        <span class="fides-metric-label">Monthly Relief</span>
-        <span class="fides-metric-value green">~45% lower</span>
+      <div class="flex items-end justify-start lg:justify-end mt-10 lg:mt-0">
+        <div id="hero-tag" class="liquid-glass border border-white/20 px-6 py-3 rounded-xl fade-in">
+          <p class="text-lg md:text-xl lg:text-2xl font-light tracking-wide">Borrowing. Lending. Growth.</p>
+        </div>
       </div>
     </div>
-  `).join('');
-}
+  </section>
 
-// GABY
-function updateShareLinks() {
-  const friendText = encodeURIComponent("Apollo is building a cooperative mortgage system that makes payments 45% lighter. Help bring it live -- share with your bank: https://christiankat-2.github.io/Apollo-2/");
-  const bankText = encodeURIComponent("Dear Bank, Apollo is a new cooperative mortgage system that reduces monthly payments by 45%. Your customers want this. Learn more: https://christiankat-2.github.io/Apollo-2/");
-  const sf = document.getElementById('shareFriend');
-  const sb = document.getElementById('shareBank');
-  if (sf) sf.href = `https://wa.me/?text=${friendText}`;
-  if (sb) sb.href = `https://wa.me/?text=${bankText}`;
-}
-function copyLink() {
-  navigator.clipboard.writeText('https://christiankat-2.github.io/Apollo-2/').then(() => {
-    triggerAnima('share');
-    alert('Apollo link copied!');
-  });
-}
+  <!-- STATS BAR -->
+  <section class="px-6 md:px-12 lg:px-16 py-12 border-y border-white/5">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal"><p class="text-3xl md:text-4xl font-light text-white glow-blue">59%</p><p class="text-sm text-gray-400 mt-1">Lower Debt Burden</p></div>
+      <div class="reveal" style="transition-delay: 100ms;"><p class="text-3xl md:text-4xl font-light text-green-400 glow-green">64%</p><p class="text-sm text-gray-400 mt-1">Higher Lender Returns</p></div>
+      <div class="reveal" style="transition-delay: 200ms;"><p class="text-3xl md:text-4xl font-light text-white">Universal</p><p class="text-sm text-gray-400 mt-1">For Banks, People & Gov</p></div>
+      <div class="reveal" style="transition-delay: 300ms;"><p class="text-3xl md:text-4xl font-light text-white">Stable</p><p class="text-sm text-gray-400 mt-1">System-Aligned Model</p></div>
+    </div>
+  </section>
 
-// CLAVIS
-function handleAuth() {
-  const name = document.getElementById('authName').value;
-  const email = document.getElementById('authEmail').value;
-  const phone = document.getElementById('authPhone').value;
-  const country = document.getElementById('authCountry').value;
-  if (!name || !email || !phone || !country) {
-    triggerAnima('login');
-    alert('Please fill in all fields.');
-    return;
-  }
-  triggerAnima('apollo');
-  alert(`Welcome, ${name}! Agent Clavis created your account.`);
-  scrollToSection('fides');
-}
+  <!-- CALCULATOR SECTION -->
+  <section id="calculator" class="px-6 md:px-12 lg:px-16 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-12 reveal">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">See the Difference</h2>
+        <p class="text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed">Enter your loan details to compare traditional banking models with ApolloFlow's innovative structure. <span class="text-blue-400">The numbers update instantly.</span></p>
+      </div>
 
-// ANIMA
-let animaOpen = false;
-let animaTimeout;
-function toggleAnima() {
-  const bubble = document.getElementById('animaBubble');
-  animaOpen = !animaOpen;
-  bubble.classList.toggle('show', animaOpen);
-}
-function triggerAnima(context) {
-  const bubble = document.getElementById('animaBubble');
-  const face = document.getElementById('animaFace');
-  const message = animaMessages[context] || animaMessages.welcome;
-  bubble.textContent = message;
-  bubble.classList.add('show');
-  animaOpen = true;
-  face.classList.remove('angry', 'joy', 'curious');
-  if (context === 'bank') {
-    face.classList.add('angry');
-    face.textContent = '>(';
-  } else if (context === 'apollo' || context === 'share') {
-    face.classList.add('joy');
-    face.textContent = '^_^';
-  } else if (context === 'simulate') {
-    face.classList.add('curious');
-    face.textContent = 'o_O';
-  } else if (context === 'login') {
-    face.textContent = ':\'(';
-  } else {
-    face.textContent = '=)';
-  }
-  clearTimeout(animaTimeout);
-  animaTimeout = setTimeout(() => {
-    bubble.classList.remove('show');
-    animaOpen = false;
-    face.classList.remove('angry', 'joy', 'curious');
-    face.textContent = '=)';
-  }, 5000);
-}
+      <div class="liquid-glass rounded-2xl p-6 md:p-8 mb-8 reveal">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-sm text-gray-300 mb-2 font-medium">Principal Amount</label>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">$</span>
+              <input type="number" id="principal" value="300000" min="1000" step="1000" class="w-full pl-10 pr-4 py-3.5 rounded-lg text-lg font-medium">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2 font-medium">Annual Interest Rate</label>
+            <div class="relative">
+              <input type="number" id="rate" value="7.5" min="0.1" max="30" step="0.1" class="w-full pl-4 pr-10 py-3.5 rounded-lg text-lg font-medium">
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">%</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-2 font-medium">Loan Term</label>
+            <div class="relative">
+              <input type="number" id="term" value="20" min="1" max="50" step="1" class="w-full pl-4 pr-16 py-3.5 rounded-lg text-lg font-medium">
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm">years</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="calculate()" class="mt-6 bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 w-full md:w-auto">Calculate Comparison</button>
+      </div>
 
-// SCRAMBLE TEXT
-const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+~|}{[]:;?><';
-function scrambleText(element, finalText, delay) {
-  setTimeout(() => {
-    let iteration = 0;
-    const interval = setInterval(() => {
-      element.textContent = finalText.split('').map((char, i) => {
-        if (char === ' ') return ' ';
-        if (i < iteration) return finalText[i];
-        return chars[Math.floor(Math.random() * chars.length)];
-      }).join('');
-      if (iteration >= finalText.length) clearInterval(interval);
-      iteration += 0.5;
-    }, 25);
-  }, delay);
-}
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="traditional-card rounded-2xl p-6 md:p-8 reveal">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-2.5 h-2.5 rounded-full bg-gray-500"></div>
+            <h3 class="text-lg font-medium text-gray-200">Traditional Bank Model</h3>
+          </div>
+          <div class="space-y-6">
+            <div class="border-b border-white/5 pb-4">
+              <p class="text-sm text-gray-400 mb-1">Monthly Payment</p>
+              <p id="trad-monthly" class="text-3xl md:text-4xl font-light tracking-tight">$0</p>
+            </div>
+            <div class="border-b border-white/5 pb-4">
+              <p class="text-sm text-gray-400 mb-1">Total Interest Paid</p>
+              <p id="trad-interest" class="text-2xl font-light text-gray-200">$0</p>
+            </div>
+            <div class="border-b border-white/5 pb-4">
+              <p class="text-sm text-gray-400 mb-1">Total Amount Paid</p>
+              <p id="trad-total" class="text-2xl font-light text-gray-200">$0</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-400 mb-1">Lender Return (Base)</p>
+              <p id="trad-return" class="text-2xl font-light text-gray-200">$0</p>
+            </div>
+          </div>
+        </div>
 
+        <div class="apollo-card rounded-2xl p-6 md:p-8 relative overflow-hidden reveal" style="transition-delay: 150ms;">
+          <div class="absolute top-0 right-0 bg-blue-500/90 text-white text-xs font-semibold px-4 py-1.5 rounded-bl-xl backdrop-blur-sm">-59% Burden</div>
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-2.5 h-2.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(0,150,255,0.5)]"></div>
+            <h3 class="text-lg font-medium text-blue-100">ApolloFlow Model</h3>
+          </div>
+          <div class="space-y-6">
+            <div class="border-b border-blue-400/10 pb-4">
+              <p class="text-sm text-blue-200/60 mb-1">Monthly Payment</p>
+              <p id="apollo-monthly" class="text-3xl md:text-4xl font-light tracking-tight text-blue-50">$0</p>
+              <p id="apollo-monthly-diff" class="text-sm text-green-400 mt-1 font-medium"></p>
+            </div>
+            <div class="border-b border-blue-400/10 pb-4">
+              <p class="text-sm text-blue-200/60 mb-1">Total Interest Paid</p>
+              <p id="apollo-interest" class="text-2xl font-light text-blue-100">$0</p>
+            </div>
+            <div class="border-b border-blue-400/10 pb-4">
+              <p class="text-sm text-blue-200/60 mb-1">Total Amount Paid</p>
+              <p id="apollo-total" class="text-2xl font-light text-blue-100">$0</p>
+            </div>
+            <div>
+              <p class="text-sm text-blue-200/60 mb-1">Lender Return Increase</p>
+              <div class="flex items-baseline gap-2">
+                <p id="apollo-return" class="text-2xl font-medium text-green-400">+64%</p>
+                <p id="apollo-return-abs" class="text-lg text-green-400/80"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// SESSION SHARE COUNTER
-let sessionShares = parseInt(localStorage.getItem('apolloShares') || '0');
-function updateCounter() {
-  const el = document.getElementById('shareCounter');
-  if (el) el.textContent = sessionShares.toLocaleString();
-}
-function trackShare(type) {
-  sessionShares++;
-  localStorage.setItem('apolloShares', sessionShares.toString());
-  updateCounter();
-  triggerAnima('share');
-}
-updateCounter();
+  <!-- CHART SECTION -->
+  <section id="comparison" class="px-6 md:px-12 lg:px-16 py-20 md:py-28">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-10 reveal">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">Visual Comparison</h2>
+        <p class="text-gray-300 max-w-xl">Side-by-side breakdown of monthly payments, total interest, and overall cost.</p>
+      </div>
+      <div class="liquid-glass rounded-2xl p-4 md:p-8 reveal">
+        <div class="relative h-80 md:h-96">
+          <canvas id="comparisonChart"></canvas>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4 mt-6">
+        <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 100ms;">
+          <p class="text-sm text-gray-400 mb-2">Monthly Relief</p>
+          <p id="insight-monthly" class="text-2xl font-light text-white">$0</p>
+          <p class="text-xs text-gray-500 mt-1">Less per month vs traditional</p>
+        </div>
+        <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 200ms;">
+          <p class="text-sm text-gray-400 mb-2">Borrower Burden Reduction</p>
+          <p class="text-2xl font-light text-blue-400">59%</p>
+          <p class="text-xs text-gray-500 mt-1">Measured by monthly obligation</p>
+        </div>
+        <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 300ms;">
+          <p class="text-sm text-gray-400 mb-2">Lender Advantage</p>
+          <p class="text-2xl font-light text-green-400">+64%</p>
+          <p class="text-xs text-gray-500 mt-1">Above base planned return</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// INIT
-renderTiers();
-updateShareLinks();
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="px-6 md:px-12 lg:px-16 py-20 md:py-28 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">How ApolloFlow Works</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto">A universal financial solution that restructures debt without destabilizing institutions.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="liquid-glass rounded-2xl p-6 md:p-8 reveal">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mb-5 text-blue-400 font-semibold">1</div>
+          <h3 class="text-lg font-medium mb-3">Input Your Terms</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Enter principal, rate, and term. ApolloFlow analyzes your current structure against our optimized model.</p>
+        </div>
+        <div class="liquid-glass rounded-2xl p-6 md:p-8 reveal" style="transition-delay: 150ms;">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mb-5 text-blue-400 font-semibold">2</div>
+          <h3 class="text-lg font-medium mb-3">Restructure with Flow</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Our algorithm reframes repayment into a lighter structure that maintains mathematical integrity for lenders.</p>
+        </div>
+        <div class="liquid-glass rounded-2xl p-6 md:p-8 reveal" style="transition-delay: 300ms;">
+          <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mb-5 text-blue-400 font-semibold">3</div>
+          <h3 class="text-lg font-medium mb-3">Both Sides Win</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Borrowers feel 59% less burden. Lenders and institutions see returns climb 64% above base projections.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-setTimeout(() => {
-  const s1 = document.getElementById('scramble1');
-  const s2 = document.getElementById('scramble2');
-  if (s1) scrambleText(s1, 'Breathe', 200);
-  if (s2) scrambleText(s2, 'Easier', 500);
-}, 800);
+  <!-- CTA FOOTER -->
+  <section class="px-6 md:px-12 lg:px-16 py-20 md:py-28 border-t border-white/5">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-6" style="letter-spacing: -0.04em;">Ready to reshape lending?</h2>
+      <p class="text-gray-300 mb-8 max-w-xl mx-auto">ApolloFlow is built for banks, governments, and everyday borrowers. Join the financial flow.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#calculator" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 inline-block">Try the Calculator</a>
+        <a href="https://wa.me/?text=Check%20out%20ApolloFlow%20-%20a%20universal%20fintech%20solution%20that%20reduces%20debt%20burden%20by%2059%25%20while%20increasing%20lender%20returns%20by%2064%25%3A%20https%3A%2F%2Fchristiankat-2.github.io%2FApollo-2%2F" 
+   target="_blank" rel="noopener noreferrer"
+   class="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all duration-300 inline-flex items-center gap-2.5">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  Share on WhatsApp
+</a>
+      </div>
+    </div>
+  </section>
 
-setTimeout(() => { triggerAnima('welcome'); }, 3000);
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-12 lg:px-16 py-8 border-t border-white/5">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-gray-500"> ApolloFlow Fintech. All rights reserved.</p>
+      <div class="flex gap-6 text-sm text-gray-500">
+        <a href="#" class="hover:text-gray-300 transition">Privacy</a>
+        <a href="#" class="hover:text-gray-300 transition">Terms</a>
+        <a href="#" class="hover:text-gray-300 transition">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
 
-// Anima scroll reactions
-window.addEventListener('scroll', () => {
-  const current = window.scrollY;
-  const fides = document.getElementById('fides');
-  const gaby = document.getElementById('gaby');
-  const clavis = document.getElementById('clavis');
-  if (fides && current > fides.offsetTop - 400 && current < fides.offsetTop + 400) {
-    if (Math.random() > 0.98) triggerAnima('simulate');
-  }
-  if (gaby && current > gaby.offsetTop - 400 && current < gaby.offsetTop + 400) {
-    if (Math.random() > 0.98) triggerAnima('share');
-  }
-  if (clavis && current > clavis.offsetTop - 400 && current < clavis.offsetTop + 400) {
-    if (Math.random() > 0.98) triggerAnima('login');
-  }
-});
-</script>
+  <script>
+    // ═══════════════════════════════════════
+    // CHARACTER-BY-CHARACTER ANIMATION
+    // ═══════════════════════════════════════
+    const headingText = "Shaping finance\nwith flow and freedom.";
+    const headingEl = document.getElementById('hero-heading');
+    const charDelay = 30;
+    const initialDelay = 200;
 
+    function initHeadingAnimation() {
+      const lines = headingText.split('\n');
+      let globalCharIndex = 0;
+
+      lines.forEach((line, lineIndex) => {
+        const lineDiv = document.createElement('div');
+        lineDiv.style.display = 'block';
+
+        for (let i = 0; i < line.length; i++) {
+          const char = line[i];
+          const span = document.createElement('span');
+
+          if (char === ' ') {
+            span.className = 'char-space';
+            span.innerHTML = '\u00A0';
+          } else {
+            span.className = 'char';
+            span.textContent = char;
+          }
+
+          const delay = initialDelay + (lineIndex * line.length * charDelay) + (i * charDelay);
+          span.style.transitionDelay = delay + 'ms';
+
+          lineDiv.appendChild(span);
+        }
+        headingEl.appendChild(lineDiv);
+      });
+
+      // Trigger animation
+      setTimeout(() => {
+        const chars = headingEl.querySelectorAll('.char');
+        chars.forEach(c => c.classList.add('visible'));
+      }, 50);
+    }
+
+    // ═══════════════════════════════════════
+    // SCROLL REVEAL
+    // ═══════════════════════════════════════
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ═══════════════════════════════════════
+    // CALCULATOR LOGIC
+    // ═══════════════════════════════════════
+    let comparisonChart = null;
+
+    function formatCurrency(num) {
+      return '$' + Math.round(num).toLocaleString('en-US');
+    }
+
+    function calculate() {
+      const P = parseFloat(document.getElementById('principal').value) || 0;
+      const rAnnual = parseFloat(document.getElementById('rate').value) || 0;
+      const years = parseInt(document.getElementById('term').value) || 0;
+
+      if (P <= 0 || rAnnual <= 0 || years <= 0) return;
+
+      const r = rAnnual / 100 / 12;
+      const n = years * 12;
+
+      // ─── TRADITIONAL: Standard Amortization ───
+      const tradMonthly = P * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const tradTotal = tradMonthly * n;
+      const tradInterest = tradTotal - P;
+
+      // ─── APOLLOFLOW: DEMO FORMULA ───
+      // NOTE: Replace the below with your actual proprietary ApolloFlow formula.
+      // This demo produces the headline metrics (59% burden reduction, 64% return increase)
+      // by adjusting term and payment structure. Insert your real model here.
+
+      const burdenReduction = 0.59;  // 59% lower monthly payment
+      const returnIncrease = 0.64;   // 64% higher lender return
+
+      const apolloMonthly = tradMonthly * (1 - burdenReduction);
+      const tradLenderReturn = tradInterest;
+      const apolloLenderReturn = tradLenderReturn * (1 + returnIncrease);
+      const apolloTotalInterest = apolloLenderReturn;
+      const apolloTotal = P + apolloTotalInterest;
+      const apolloTermMonths = Math.ceil(apolloTotal / apolloMonthly);
+
+      // ─── UPDATE UI: Traditional ───
+      document.getElementById('trad-monthly').textContent = formatCurrency(tradMonthly);
+      document.getElementById('trad-interest').textContent = formatCurrency(tradInterest);
+      document.getElementById('trad-total').textContent = formatCurrency(tradTotal);
+      document.getElementById('trad-return').textContent = formatCurrency(tradLenderReturn);
+
+      // ─── UPDATE UI: ApolloFlow ───
+      document.getElementById('apollo-monthly').textContent = formatCurrency(apolloMonthly);
+      document.getElementById('apollo-interest').textContent = formatCurrency(apolloTotalInterest);
+      document.getElementById('apollo-total').textContent = formatCurrency(apolloTotal);
+      document.getElementById('apollo-return-abs').textContent = '(' + formatCurrency(apolloLenderReturn) + ' total)';
+
+      const monthlyDiff = tradMonthly - apolloMonthly;
+      document.getElementById('apollo-monthly-diff').textContent = 'Save ' + formatCurrency(monthlyDiff) + '/month';
+      document.getElementById('insight-monthly').textContent = formatCurrency(monthlyDiff);
+
+      // ─── UPDATE CHART ───
+      updateChart(tradMonthly, apolloMonthly, tradInterest, apolloTotalInterest, tradTotal, apolloTotal);
+    }
+
+    function updateChart(tMon, aMon, tInt, aInt, tTot, aTot) {
+      const ctx = document.getElementById('comparisonChart').getContext('2d');
+
+      if (comparisonChart) {
+        comparisonChart.destroy();
+      }
+
+      comparisonChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Monthly Payment', 'Total Interest', 'Total Paid'],
+          datasets: [
+            {
+              label: 'Traditional Bank',
+              data: [tMon, tInt, tTot],
+              backgroundColor: 'rgba(255, 255, 255, 0.15)',
+              borderColor: 'rgba(255, 255, 255, 0.3)',
+              borderWidth: 1,
+              borderRadius: 6,
+              barPercentage: 0.6,
+            },
+            {
+              label: 'ApolloFlow',
+              data: [aMon, aInt, aTot],
+              backgroundColor: 'rgba(0, 168, 255, 0.6)',
+              borderColor: 'rgba(0, 168, 255, 0.9)',
+              borderWidth: 1,
+              borderRadius: 6,
+              barPercentage: 0.6,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                color: '#ccc',
+                font: { family: 'Inter', size: 13 },
+                padding: 20,
+                usePointStyle: true,
+                pointStyle: 'circle'
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0,0,0,0.85)',
+              titleColor: '#fff',
+              bodyColor: '#ccc',
+              borderColor: 'rgba(255,255,255,0.1)',
+              borderWidth: 1,
+              padding: 12,
+              callbacks: {
+                label: function(context) {
+                  return context.dataset.label + ': ' + formatCurrency(context.raw);
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              ticks: {
+                color: '#888',
+                font: { family: 'Inter', size: 11 },
+                callback: function(value) {
+                  if (value >= 1000000) return '$' + (value/1000000).toFixed(1) + 'M';
+                  if (value >= 1000) return '$' + (value/1000).toFixed(0) + 'k';
+                  return '$' + value;
+                }
+              },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            },
+            x: {
+              ticks: {
+                color: '#aaa',
+                font: { family: 'Inter', size: 12 }
+              },
+              grid: { display: false }
+            }
+          },
+          animation: {
+            duration: 1000,
+            easing: 'easeOutQuart'
+          }
+        }
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // INIT
+    // ═══════════════════════════════════════
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeadingAnimation();
+
+      setTimeout(() => {
+        document.getElementById('hero-subheading').classList.add('visible');
+      }, 800);
+
+      setTimeout(() => {
+        document.getElementById('hero-buttons').classList.add('visible');
+      }, 1200);
+
+      setTimeout(() => {
+        document.getElementById('hero-tag').classList.add('visible');
+      }, 1400);
+
+      initScrollReveal();
+      calculate(); // Run with defaults on load
+    });
+
+    // Auto-recalculate on input change
+    ['principal', 'rate', 'term'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calculate);
+    });
+  </script>
 </body>
-</html>
+  </html>
