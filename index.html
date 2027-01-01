@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -97,7 +98,7 @@
     }
 
     /* Inputs */
-    input[type="number"], select {
+    input[type="number"], input[type="email"], input[type="text"], select {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.15);
       color: white;
@@ -109,7 +110,7 @@
       -webkit-appearance: none;
       margin: 0;
     }
-    input[type="number"]:focus, select:focus {
+    input[type="number"]:focus, input[type="email"]:focus, input[type="text"]:focus, select:focus {
       outline: none;
       border-color: rgba(255,255,255,0.4);
       background: rgba(255,255,255,0.08);
@@ -131,6 +132,11 @@
       top: 0; left: 0; right: 0;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(0,150,255,0.5), transparent);
+    }
+    .founding-card {
+      background: linear-gradient(135deg, rgba(34,197,94,0.09) 0%, rgba(0,150,255,0.06) 50%, rgba(0,0,0,0.35) 100%);
+      border: 1px solid rgba(34,197,94,0.3);
+      position: relative;
     }
     .traditional-card {
       background: rgba(255,255,255,0.02);
@@ -186,10 +192,11 @@
       </a>
       <div class="hidden md:flex items-center gap-8 text-sm text-gray-200">
         <a href="#calculator" class="hover:text-white transition-colors duration-200">Calculator</a>
+        <a href="#founding-waitlist" class="hover:text-white transition-colors duration-200">Founding Waitlist</a>
         <a href="#how-it-works" class="hover:text-white transition-colors duration-200">How It Works</a>
         <a href="#comparison" class="hover:text-white transition-colors duration-200">Comparison</a>
       </div>
-      <a href="#calculator" class="bg-white text-black px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors duration-200">Try Calculator</a>
+      <a href="#founding-waitlist" class="bg-white text-black px-5 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors duration-200">Join Waitlist</a>
     </div>
   </nav>
 
@@ -199,11 +206,11 @@
       <div>
         <h1 id="hero-heading" class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal mb-4" style="letter-spacing: -0.04em;"></h1>
         <p id="hero-subheading" class="text-base md:text-lg text-gray-300 mb-6 fade-in max-w-xl leading-relaxed">
-          We transform lending into a lighter, smarter experience — reducing borrower burden by 50% while increasing institutional returns by 30%.
+          We transform lending into a lighter, smarter experience — reducing borrower burden by 50% (up to 75% for founding new buyers) while increasing institutional returns by 30%.
         </p>
         <div id="hero-buttons" class="flex flex-wrap gap-4 fade-in">
           <a href="#calculator" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 inline-block text-center">Try Calculator</a>
-          <a href="#how-it-works" class="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">Learn More</a>
+          <a href="#founding-waitlist" class="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">Founding Waitlist</a>
         </div>
       </div>
       <div class="flex items-end justify-start lg:justify-end mt-10 lg:mt-0">
@@ -218,9 +225,9 @@
   <section class="px-6 md:px-12 lg:px-16 py-12 border-y border-white/5">
     <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
       <div class="reveal"><p class="text-3xl md:text-4xl font-light text-white glow-blue">50%</p><p class="text-sm text-gray-400 mt-1">Lower Debt Burden</p></div>
-      <div class="reveal" style="transition-delay: 100ms;"><p class="text-3xl md:text-4xl font-light text-green-400 glow-green">30%</p><p class="text-sm text-gray-400 mt-1">Higher Lender Returns</p></div>
-      <div class="reveal" style="transition-delay: 200ms;"><p class="text-3xl md:text-4xl font-light text-white">Universal</p><p class="text-sm text-gray-400 mt-1">For Banks, People & Gov</p></div>
-      <div class="reveal" style="transition-delay: 300ms;"><p class="text-3xl md:text-4xl font-light text-white">Stable</p><p class="text-sm text-gray-400 mt-1">System-Aligned Model</p></div>
+      <div class="reveal" style="transition-delay: 100ms;"><p class="text-3xl md:text-4xl font-light text-green-400 glow-green">75%</p><p class="text-sm text-gray-400 mt-1">Founding Buyer Target</p></div>
+      <div class="reveal" style="transition-delay: 200ms;"><p class="text-3xl md:text-4xl font-light text-green-400 glow-green">30%</p><p class="text-sm text-gray-400 mt-1">Higher Lender Returns</p></div>
+      <div class="reveal" style="transition-delay: 300ms;"><p class="text-3xl md:text-4xl font-light text-white">1,000</p><p class="text-sm text-gray-400 mt-1">Founding Limit</p></div>
     </div>
   </section>
 
@@ -230,7 +237,7 @@
       <div class="mb-12 reveal flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">See the Difference</h2>
-          <p class="text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed">Enter your loan details to compare traditional banking models with ApolloFlow's innovative structure. <span class="text-blue-400">The numbers update instantly.</span></p>
+          <p class="text-gray-300 max-w-2xl text-base md:text-lg leading-relaxed">Enter your loan details to compare traditional banking models with ApolloFlow's standard (50%) and founding new buyer (75%) targets. <span class="text-blue-400">The numbers update instantly.</span></p>
         </div>
         <div class="w-full md:w-56 shrink-0">
           <label for="currency" class="block text-xs uppercase tracking-wider text-gray-400 mb-2 font-medium">Currency</label>
@@ -272,7 +279,8 @@
         <button onclick="calculate()" class="mt-6 bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 w-full md:w-auto">Calculate Comparison</button>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- TRADITIONAL -->
         <div class="traditional-card rounded-2xl p-6 md:p-8 reveal">
           <div class="flex items-center gap-3 mb-8">
             <div class="w-2.5 h-2.5 rounded-full bg-gray-500"></div>
@@ -298,8 +306,9 @@
           </div>
         </div>
 
-        <div class="apollo-card rounded-2xl p-6 md:p-8 relative overflow-hidden reveal" style="transition-delay: 150ms;">
-          <div class="absolute top-0 right-0 bg-blue-500/90 text-white text-xs font-semibold px-4 py-1.5 rounded-bl-xl backdrop-blur-sm">-50% Burden</div>
+        <!-- APOLLOFLOW STANDARD (50%) -->
+        <div class="apollo-card rounded-2xl p-6 md:p-8 relative overflow-hidden reveal" style="transition-delay: 120ms;">
+          <div class="absolute top-0 right-0 bg-blue-500/90 text-white text-xs font-semibold px-4 py-1.5 rounded-bl-xl backdrop-blur-sm">-50% Everyone Else</div>
           <div class="flex items-center gap-3 mb-8">
             <div class="w-2.5 h-2.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(0,150,255,0.5)]"></div>
             <h3 class="text-lg font-medium text-blue-100">ApolloFlow Model</h3>
@@ -320,12 +329,131 @@
             </div>
             <div>
               <p class="text-sm text-blue-200/60 mb-1">Lender Return Increase</p>
-              <div class="flex items-baseline gap-2">
+              <div class="flex items-baseline gap-2 flex-wrap">
                 <p id="apollo-return" class="text-2xl font-medium text-green-400">+30%</p>
-                <p id="apollo-return-abs" class="text-lg text-green-400/80"></p>
+                <p id="apollo-return-abs" class="text-sm text-green-400/80"></p>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- FOUNDING NEW BUYERS (75%) -->
+        <div class="founding-card rounded-2xl p-6 md:p-8 relative overflow-hidden reveal" style="transition-delay: 240ms;">
+          <div class="absolute top-0 right-0 bg-emerald-500/90 text-black text-xs font-semibold px-4 py-1.5 rounded-bl-xl backdrop-blur-sm">-75% Founding Target</div>
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(34,197,94,0.6)]"></div>
+            <h3 class="text-lg font-medium text-emerald-100">Founding New Buyers</h3>
+          </div>
+          <div class="space-y-6">
+            <div class="border-b border-emerald-400/15 pb-4">
+              <p class="text-sm text-emerald-200/70 mb-1">Monthly Payment (75% Lower)</p>
+              <p id="founding-monthly" class="text-3xl md:text-4xl font-light tracking-tight text-emerald-50">$0</p>
+              <p id="founding-monthly-diff" class="text-sm text-emerald-300 mt-1 font-medium"></p>
+            </div>
+            <div class="border-b border-emerald-400/15 pb-4">
+              <p class="text-sm text-emerald-200/70 mb-1">25% of Traditional Payment</p>
+              <p id="founding-ratio" class="text-2xl font-light text-emerald-100">$0 / mo</p>
+            </div>
+            <div class="border-b border-emerald-400/15 pb-4">
+              <p class="text-sm text-emerald-200/70 mb-1">Cohort Allocation</p>
+              <p class="text-lg font-normal text-emerald-100">Limited waitlist (1,000)</p>
+              <p class="text-xs text-emerald-200/60 mt-0.5">Then 50% for everyone else</p>
+            </div>
+            <div>
+              <p class="text-xs text-emerald-200/60 leading-relaxed">
+                Model target, subject to qualification and partner funding. Not a guaranteed loan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDING NEW BUYERS WAITLIST (SUPABASE LIVE COUNTER + FORM) -->
+  <section id="founding-waitlist" class="px-6 md:px-12 lg:px-16 py-20 md:py-28 border-t border-white/5">
+    <div class="max-w-5xl mx-auto reveal">
+      <div class="founding-card rounded-3xl p-8 md:p-12">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold mb-2">ApolloFlow • Live Waitlist</p>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal" style="letter-spacing: -0.04em;">Founding New Buyers Waitlist</h2>
+            <p class="text-gray-300 mt-2 text-base">Up to 75% lower monthly payment model target for founding new buyers. Then 50% for everyone else.</p>
+          </div>
+          <span class="liquid-glass border border-emerald-400/30 text-emerald-300 text-xs font-medium px-4 py-2 rounded-full">
+            Auto-refreshes every 15s
+          </span>
+        </div>
+
+        <!-- LIVE COUNTER -->
+        <div class="grid sm:grid-cols-3 gap-4 mb-8">
+          <div class="liquid-glass rounded-xl p-5 border border-emerald-400/20">
+            <p class="text-xs uppercase tracking-wider text-gray-400 mb-1">Founding Joined</p>
+            <p id="founding-joined" class="text-3xl font-light text-emerald-300">—</p>
+          </div>
+          <div class="liquid-glass rounded-xl p-5 border border-white/10">
+            <p class="text-xs uppercase tracking-wider text-gray-400 mb-1">Places Left</p>
+            <p id="places-left" class="text-3xl font-light text-white">—</p>
+          </div>
+          <div class="liquid-glass rounded-xl p-5 border border-white/10">
+            <p class="text-xs uppercase tracking-wider text-gray-400 mb-1">Founding Limit</p>
+            <p id="founding-limit-display" class="text-3xl font-light text-blue-300">1,000</p>
+          </div>
+        </div>
+
+        <!-- EMAIL + COUNTRY FORM -->
+        <form id="waitlist-form" class="space-y-4 mb-6" onsubmit="return false;">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label for="wl-email" class="block text-sm text-gray-300 mb-2 font-medium">Email Address</label>
+              <input type="email" id="wl-email" placeholder="you@example.com" required class="w-full px-4 py-3.5 rounded-lg text-base">
+            </div>
+            <div>
+              <label for="wl-country" class="block text-sm text-gray-300 mb-2 font-medium">Country</label>
+              <input type="text" id="wl-country" placeholder="e.g. South Africa" required class="w-full px-4 py-3.5 rounded-lg text-base">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button type="button" id="btn-join-founding" onclick="submitWaitlist('founding_75')"
+              class="bg-white text-black px-7 py-3.5 rounded-lg text-sm font-semibold hover:bg-gray-100 transition-colors duration-200">
+              Join Founding Waitlist
+            </button>
+
+            <button type="button" id="btn-join-general" onclick="submitWaitlist('general_50')"
+              class="liquid-glass border border-blue-400/40 text-blue-100 px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-blue-500/20 transition-all duration-200">
+              Join 50% General List
+            </button>
+
+            <a href="https://wa.me/?text=Join%20the%20ApolloFlow%20Founding%20New%20Buyers%20Waitlist%20%E2%80%94%20aiming%20for%20up%20to%2075%25%20lower%20monthly%20payments%20(limited%20founding%20places%2C%20then%2050%25%20for%20everyone%20else)%3A%20https%3A%2F%2Fchristiankat-2.github.io%2FApollo-2%2F%23founding-waitlist"
+               target="_blank" rel="noopener noreferrer"
+               class="liquid-glass border border-emerald-400/30 text-emerald-200 px-7 py-3.5 rounded-lg text-sm font-medium hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all duration-300 inline-flex items-center gap-2.5">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Share on WhatsApp
+            </a>
+          </div>
+        </form>
+
+        <p id="waitlist-status" class="text-sm mt-2 min-h-[1.25rem]"></p>
+
+        <p class="text-xs text-gray-400 mt-3 mb-6">
+          Model target, subject to qualification and partner funding. Not a guaranteed loan.
+        </p>
+
+        <!-- GOOGLE FORM & GUMROAD LINKS -->
+        <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-4">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkgKXwhK-79SEcaBXeS-9wNil1ZgOUpaKwgbUEF9lIdOu1RA/viewform?usp=publish-editor"
+             target="_blank" rel="noopener noreferrer"
+             class="liquid-glass border border-white/20 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">
+            Google Form Backup
+          </a>
+          <a href="https://khtisane.gumroad.com/l/jihaxr"
+             target="_blank" rel="noopener noreferrer"
+             class="liquid-glass border border-white/20 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">
+            Optional Reservation (Gumroad)
+          </a>
         </div>
       </div>
     </div>
@@ -334,9 +462,15 @@
   <!-- CHART SECTION -->
   <section id="comparison" class="px-6 md:px-12 lg:px-16 py-20 md:py-28">
     <div class="max-w-6xl mx-auto">
-      <div class="mb-10 reveal">
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">Visual Comparison</h2>
-        <p class="text-gray-300 max-w-xl">Side-by-side breakdown of monthly payments, total interest, and overall cost.</p>
+      <div class="mb-10 reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-4" style="letter-spacing: -0.04em;">Visual Comparison</h2>
+          <p class="text-gray-300 max-w-xl">Side-by-side breakdown of monthly payments, total interest, and overall cost.</p>
+        </div>
+        <label class="inline-flex items-center gap-2.5 liquid-glass border border-white/15 px-4 py-2.5 rounded-lg text-sm text-gray-200 cursor-pointer select-none">
+          <input type="checkbox" id="show-founding-chart" checked class="accent-emerald-400 w-4 h-4 rounded">
+          <span>Show Founding 75% Target</span>
+        </label>
       </div>
       <div class="liquid-glass rounded-2xl p-4 md:p-8 reveal">
         <div class="relative h-80 md:h-96">
@@ -345,13 +479,13 @@
       </div>
       <div class="grid md:grid-cols-3 gap-4 mt-6">
         <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 100ms;">
-          <p class="text-sm text-gray-400 mb-2">Monthly Relief</p>
+          <p class="text-sm text-gray-400 mb-2">Monthly Relief (Standard 50%)</p>
           <p id="insight-monthly" class="text-2xl font-light text-white">$0</p>
-          <p class="text-xs text-gray-500 mt-1">Less per month vs traditional</p>
+          <p id="insight-founding-monthly" class="text-xs text-emerald-400 mt-1">Up to $0/mo for founding buyers (75%)</p>
         </div>
         <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 200ms;">
           <p class="text-sm text-gray-400 mb-2">Borrower Burden Reduction</p>
-          <p class="text-2xl font-light text-blue-400">50%</p>
+          <p class="text-2xl font-light text-blue-400">50% <span class="text-sm text-emerald-400">/ 75% Founding</span></p>
           <p class="text-xs text-gray-500 mt-1">Measured by monthly obligation</p>
         </div>
         <div class="liquid-glass rounded-xl p-5 reveal" style="transition-delay: 300ms;">
@@ -384,55 +518,7 @@
         <div class="liquid-glass rounded-2xl p-6 md:p-8 reveal" style="transition-delay: 300ms;">
           <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center mb-5 text-blue-400 font-semibold">3</div>
           <h3 class="text-lg font-medium mb-3">Both Sides Win</h3>
-          <p class="text-gray-400 text-sm leading-relaxed">Borrowers feel 50% less burden. Lenders and institutions see returns climb 30% above base projections.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA & FOUNDING COHORT SECTION -->
-  <section class="px-6 md:px-12 lg:px-16 py-20 md:py-28 border-t border-white/5">
-    <div class="max-w-4xl mx-auto text-center reveal">
-      <h2 class="text-3xl md:text-4xl lg:text-5xl font-normal mb-6" style="letter-spacing: -0.04em;">Ready to reshape lending?</h2>
-      <p class="text-gray-300 mb-8 max-w-xl mx-auto">ApolloFlow is built for banks, governments, and everyday borrowers. Join the financial flow.</p>
-      <div class="flex flex-wrap justify-center gap-4 mb-12">
-        <a href="#calculator" class="bg-white text-black px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors duration-200 inline-block">Try the Calculator</a>
-        <a href="https://wa.me/?text=Check%20out%20ApolloFlow%20-%20a%20universal%20fintech%20solution%20that%20reduces%20debt%20burden%20by%2050%25%20while%20increasing%20lender%20returns%20by%2030%25%3A%20https%3A%2F%2Fchristiankat-2.github.io%2FApollo-2%2F" 
-           target="_blank" rel="noopener noreferrer"
-           class="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-[#25D366] hover:text-white hover:border-[#25D366] transition-all duration-300 inline-flex items-center gap-2.5">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Share on WhatsApp
-        </a>
-      </div>
-
-      <!-- NEW INTEREST LIST & OPTIONAL COHORT SECTIONS -->
-      <div class="grid md:grid-cols-2 gap-6 text-left">
-        <div class="liquid-glass rounded-2xl p-6 md:p-8 border border-white/10 flex flex-col justify-between">
-          <p class="text-gray-200 text-base leading-relaxed mb-6">
-            Free to join. Optional and refundable. Founding cohort places are limited each year.
-          </p>
-          <div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfkgKXwhK-79SEcaBXeS-9wNil1ZgOUpaKwgbUEF9lIdOu1RA/viewform?usp=publish-editor"
-               target="_blank" rel="noopener noreferrer"
-               class="bg-white text-black px-6 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors duration-200 inline-block text-center">
-              Join Free Interest List
-            </a>
-          </div>
-        </div>
-
-        <div class="liquid-glass rounded-2xl p-6 md:p-8 border border-white/10 flex flex-col justify-between">
-          <p class="text-gray-200 text-base leading-relaxed mb-6">
-            Only a limited number of founding joiners will be accepted each year. When this year's cohort is full, new joiners wait for the next cohort.
-          </p>
-          <div>
-            <a href="https://khtisane.gumroad.com/l/jihaxr"
-               target="_blank" rel="noopener noreferrer"
-               class="liquid-glass border border-white/20 text-white px-6 py-3 rounded-lg text-sm font-medium hover:bg-white hover:text-black transition-all duration-300 inline-block text-center">
-              Optional
-            </a>
-          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">Borrowers feel 50% less burden (up to 75% for founding new buyers on a limited waitlist). Lenders and institutions see returns climb 30% above base projections.</p>
         </div>
       </div>
     </div>
@@ -445,12 +531,94 @@
       <div class="flex gap-6 text-sm text-gray-500">
         <a href="#" class="hover:text-gray-300 transition">Privacy</a>
         <a href="#" class="hover:text-gray-300 transition">Terms</a>
-        <a href="#" class="hover:text-gray-300 transition">WhatsApp</a>
+        <a href="https://wa.me/?text=ApolloFlow%20%E2%80%94%20up%20to%2075%25%20lower%20monthly%20payment%20target%20for%20founding%20new%20buyers%2C%20then%2050%25%20for%20everyone%20else%3A%20https%3A%2F%2Fchristiankat-2.github.io%2FApollo-2%2F" target="_blank" rel="noopener noreferrer" class="hover:text-gray-300 transition">WhatsApp</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // ═══════════════════════════════════════
+    // SUPABASE WAITLIST CONFIG
+    // ═══════════════════════════════════════
+    const SUPABASE_URL = 'https://pvvgbhdeizrhyinnqszc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_Edlz1CI4yj19dlydcC51Bg_imGSIXe6';
+    const WAITLIST_TABLE = 'waitlist';
+    const FOUNDING_LIMIT = 1000; // Change this number anytime
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function refreshFoundingCounter() {
+      try {
+        document.getElementById('founding-limit-display').textContent = FOUNDING_LIMIT.toLocaleString('en-US');
+
+        const { count, error } = await supabaseClient
+          .from(WAITLIST_TABLE)
+          .select('*', { count: 'exact', head: true })
+          .eq('list_type', 'founding_75');
+
+        if (error) throw error;
+
+        const joined = typeof count === 'number' ? count : 0;
+        const left = Math.max(0, FOUNDING_LIMIT - joined);
+
+        document.getElementById('founding-joined').textContent = joined.toLocaleString('en-US');
+        document.getElementById('places-left').textContent = left.toLocaleString('en-US');
+      } catch (err) {
+        console.error('Counter refresh error:', err);
+      }
+    }
+
+    async function submitWaitlist(listType) {
+      const emailEl = document.getElementById('wl-email');
+      const countryEl = document.getElementById('wl-country');
+      const statusEl = document.getElementById('waitlist-status');
+      const btnFounding = document.getElementById('btn-join-founding');
+      const btnGeneral = document.getElementById('btn-join-general');
+
+      const email = emailEl.value.trim();
+      const country = countryEl.value.trim();
+
+      if (!email || !email.includes('@')) {
+        statusEl.className = 'text-sm mt-2 text-amber-300';
+        statusEl.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (!country) {
+        statusEl.className = 'text-sm mt-2 text-amber-300';
+        statusEl.textContent = 'Please enter your country.';
+        return;
+      }
+
+      btnFounding.disabled = true;
+      btnGeneral.disabled = true;
+      statusEl.className = 'text-sm mt-2 text-gray-300';
+      statusEl.textContent = 'Saving your spot...';
+
+      try {
+        const { error } = await supabaseClient
+          .from(WAITLIST_TABLE)
+          .insert([{ email, country, list_type: listType }]);
+
+        if (error) throw error;
+
+        statusEl.className = 'text-sm mt-2 text-emerald-400 font-medium';
+        statusEl.textContent = listType === 'founding_75'
+          ? 'You are on the Founding Waitlist (75% model target). Share on WhatsApp to move up!'
+          : 'You are on the 50% General List. Thanks for joining!';
+
+        emailEl.value = '';
+        countryEl.value = '';
+        await refreshFoundingCounter();
+      } catch (err) {
+        console.error('Waitlist insert error:', err);
+        statusEl.className = 'text-sm mt-2 text-red-400';
+        statusEl.textContent = 'Could not save right now. Please try again or use the Google Form backup below.';
+      } finally {
+        btnFounding.disabled = false;
+        btnGeneral.disabled = false;
+      }
+    }
+
     // ═══════════════════════════════════════
     // CHARACTER-BY-CHARACTER ANIMATION
     // ═══════════════════════════════════════
@@ -540,15 +708,20 @@
       const tradTotal = tradMonthly * n;
       const tradInterest = tradTotal - P;
 
-      // ─── APOLLOFLOW: DEMO FORMULA ───
-      const burdenReduction = 0.50;  // 50% lower monthly payment
-      const returnIncrease = 0.30;   // 30% higher lender return
+      // ─── APOLLOFLOW STANDARD (50% reduction) ───
+      const burdenReduction = 0.50;
+      const returnIncrease = 0.30;
 
       const apolloMonthly = tradMonthly * (1 - burdenReduction);
       const tradLenderReturn = tradInterest;
       const apolloLenderReturn = tradLenderReturn * (1 + returnIncrease);
       const apolloTotalInterest = apolloLenderReturn;
       const apolloTotal = P + apolloTotalInterest;
+
+      // ─── FOUNDING NEW BUYERS (75% reduction target) ───
+      const foundingBurdenReduction = 0.75;
+      const foundingMonthly = tradMonthly * (1 - foundingBurdenReduction);
+      const foundingDiff = tradMonthly - foundingMonthly;
 
       // ─── UPDATE UI: Traditional ───
       document.getElementById('trad-monthly').textContent = formatCurrency(tradMonthly);
@@ -566,41 +739,62 @@
       document.getElementById('apollo-monthly-diff').textContent = 'Save ' + formatCurrency(monthlyDiff) + '/month';
       document.getElementById('insight-monthly').textContent = formatCurrency(monthlyDiff);
 
+      // ─── UPDATE UI: Founding 75% ───
+      document.getElementById('founding-monthly').textContent = formatCurrency(foundingMonthly);
+      document.getElementById('founding-monthly-diff').textContent = 'Save ' + formatCurrency(foundingDiff) + '/month';
+      document.getElementById('founding-ratio').textContent = formatCurrency(foundingMonthly) + ' / mo';
+      document.getElementById('insight-founding-monthly').textContent = 'Up to ' + formatCurrency(foundingDiff) + '/mo for founding buyers (75%)';
+
       // ─── UPDATE CHART ───
-      updateChart(tradMonthly, apolloMonthly, tradInterest, apolloTotalInterest, tradTotal, apolloTotal, symbol);
+      const showFounding = document.getElementById('show-founding-chart').checked;
+      updateChart(tradMonthly, apolloMonthly, foundingMonthly, tradInterest, apolloTotalInterest, tradTotal, apolloTotal, symbol, showFounding);
     }
 
-    function updateChart(tMon, aMon, tInt, aInt, tTot, aTot, symbol) {
+    function updateChart(tMon, aMon, fMon, tInt, aInt, tTot, aTot, symbol, showFounding) {
       const ctx = document.getElementById('comparisonChart').getContext('2d');
 
       if (comparisonChart) {
         comparisonChart.destroy();
       }
 
+      const datasets = [
+        {
+          label: 'Traditional Bank',
+          data: [tMon, tInt, tTot],
+          backgroundColor: 'rgba(255, 255, 255, 0.15)',
+          borderColor: 'rgba(255, 255, 255, 0.3)',
+          borderWidth: 1,
+          borderRadius: 6,
+          barPercentage: 0.72,
+        },
+        {
+          label: 'ApolloFlow (50%)',
+          data: [aMon, aInt, aTot],
+          backgroundColor: 'rgba(0, 168, 255, 0.65)',
+          borderColor: 'rgba(0, 168, 255, 0.95)',
+          borderWidth: 1,
+          borderRadius: 6,
+          barPercentage: 0.72,
+        }
+      ];
+
+      if (showFounding) {
+        datasets.push({
+          label: 'Founding New Buyers (75% Payment Target)',
+          data: [fMon, null, null],
+          backgroundColor: 'rgba(34, 197, 94, 0.75)',
+          borderColor: 'rgba(34, 197, 94, 1)',
+          borderWidth: 1,
+          borderRadius: 6,
+          barPercentage: 0.72,
+        });
+      }
+
       comparisonChart = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: ['Monthly Payment', 'Total Interest', 'Total Paid'],
-          datasets: [
-            {
-              label: 'Traditional Bank',
-              data: [tMon, tInt, tTot],
-              backgroundColor: 'rgba(255, 255, 255, 0.15)',
-              borderColor: 'rgba(255, 255, 255, 0.3)',
-              borderWidth: 1,
-              borderRadius: 6,
-              barPercentage: 0.6,
-            },
-            {
-              label: 'ApolloFlow',
-              data: [aMon, aInt, aTot],
-              backgroundColor: 'rgba(0, 168, 255, 0.6)',
-              borderColor: 'rgba(0, 168, 255, 0.9)',
-              borderWidth: 1,
-              borderRadius: 6,
-              barPercentage: 0.6,
-            }
-          ]
+          datasets
         },
         options: {
           responsive: true,
@@ -625,6 +819,7 @@
               padding: 12,
               callbacks: {
                 label: function(context) {
+                  if (context.raw === null || context.raw === undefined) return null;
                   return context.dataset.label + ': ' + formatCurrency(context.raw);
                 }
               }
@@ -652,7 +847,7 @@
             }
           },
           animation: {
-            duration: 1000,
+            duration: 900,
             easing: 'easeOutQuart'
           }
         }
@@ -679,12 +874,18 @@
 
       initScrollReveal();
       calculate();
+
+      // Load live waitlist counter immediately & every 15 seconds
+      refreshFoundingCounter();
+      setInterval(refreshFoundingCounter, 15000);
     });
 
     ['principal', 'rate', 'term'].forEach(id => {
       document.getElementById(id).addEventListener('input', calculate);
     });
     document.getElementById('currency').addEventListener('change', calculate);
+    document.getElementById('show-founding-chart').addEventListener('change', calculate);
   </script>
 </body>
 </html>
+
